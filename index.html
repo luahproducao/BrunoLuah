@@ -604,80 +604,82 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
   function numPdf(v){var s=String(v).replace(/\./g,"").replace(",",".");return parseFloat(s)||0}
   function brl(n){return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
   function montar(J,d){
-    var doc=new J({unit:"mm",format:"a4"}),W=210,L=18,R=W-L,y,GOLD=[201,162,74],INK=[22,22,22],GRAY=[110,110,110];
+    var doc=new J({unit:"mm",format:"a4"}),W=210,H=297,L=24,R=W-L,y,GOLD=[201,162,74],GOLD2=[232,201,122],BG=[10,10,10],TXT=[236,232,222],MUT=[160,156,148];
     var img=null;try{img=document.querySelector("footer img").src}catch(e){}
-    try{if(img){doc.setGState(new doc.GState({opacity:0.07}));doc.addImage(img,"PNG",W/2-58,120,116,Math.round(116*352/520));doc.setGState(new doc.GState({opacity:1}))}}catch(e){}
-    doc.setFillColor(12,12,12);doc.rect(0,0,W,46,"F");
-    doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]);doc.rect(0,46,W,1,"F");
-    try{if(img)doc.addImage(img,"PNG",L-4,6,50,Math.round(50*352/520))}catch(e){doc.setTextColor(255,255,255);doc.setFont("helvetica","normal");doc.setFontSize(26);doc.text("Bruno Luah",L,26)}
-    doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Luah Produções e Eventos",R,17,{align:"right"});
-    doc.setTextColor(235,235,235);doc.setFont("helvetica","normal");doc.setFontSize(9.5);
-    doc.text("WhatsApp 71 99403-5546",R,25,{align:"right"});doc.text("luahproducao@gmail.com",R,30.5,{align:"right"});doc.text("CNPJ 50.918.489/0001-53",R,36,{align:"right"});
-    doc.setTextColor(INK[0],INK[1],INK[2]);
-    y=62;
-    if(d.cli){doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);doc.text("Proposta para "+d.cli,W/2,y-6,{align:"center"});doc.setTextColor(INK[0],INK[1],INK[2])}
-    doc.setFont("helvetica","bold");doc.setFontSize(23);doc.text("Orçamento · Apresentação Musical",W/2,y+4,{align:"center"});
-    doc.setFont("helvetica","italic");doc.setFontSize(15);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);doc.text(d.fmt,W/2,y+13,{align:"center"});
-    doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.8);doc.line(W/2-18,y+19,W/2+18,y+19);
-    var c2=W/2+4;y=y+32;
-    function rot(t,x,yy){doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text(t,x,yy)}
-    function need(h){if(y+h>268){doc.addPage();y=22}}
-    rot("EVENTO",L,y);rot("DATA E HORÁRIO",c2,y);
-    doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","bold");doc.setFontSize(13.5);
-    doc.text(d.tipo||"Apresentação musical",L,y+7);
-    var dh=d.data+(d.hora?" · "+fh(d.hora):"");doc.text(doc.splitTextToSize(dh,R-c2),c2,y+7);
-    y+=19;rot("LOCAL",L,y);
-    doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","bold");doc.setFontSize(13.5);
-    var ll=doc.splitTextToSize(d.loc,R-L);doc.text(ll,L,y+7);y+=7+ll.length*6;
-    doc.setDrawColor(215,215,215);doc.setLineWidth(0.3);doc.line(L,y+3,R,y+3);y+=13;
-    rot("O QUE ESTÁ INCLUSO",L,y);y+=8;
-    doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","normal");doc.setFontSize(12);
+    function cor(c){doc.setTextColor(c[0],c[1],c[2])}
+    function trk(t,x,yy,cs,al,fs,c,fam,sty){doc.setFont(fam||"helvetica",sty||"bold");doc.setFontSize(fs);cor(c);var w=doc.getTextWidth(t)+cs*(t.length-1);var xx=al==="c"?x-w/2:al==="r"?x-w:x;doc.setCharSpace(cs);doc.text(t,xx,yy);doc.setCharSpace(0);return w}
+    function losango(x,yy,r){doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]);doc.lines([[r,r],[-r,r],[-r,-r],[r,-r]],x,yy-r,[1,1],"F",true)}
+    function orn(yy){doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.3);doc.line(W/2-38,yy,W/2-6,yy);doc.line(W/2+6,yy,W/2+38,yy);losango(W/2,yy,1.7)}
+    function fundo(){
+      doc.setFillColor(BG[0],BG[1],BG[2]);doc.rect(0,0,W,H,"F");
+      doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.45);doc.rect(8,8,W-16,H-16);
+      doc.setLineWidth(0.15);doc.rect(10.2,10.2,W-20.4,H-20.4);
+      [[8,8],[W-8,8],[8,H-8],[W-8,H-8]].forEach(function(p){losango(p[0],p[1],1.4)})}
+    function need(h){if(y+h>266){doc.addPage();fundo();y=26}}
+    fundo();
+    try{if(img)doc.addImage(img,"PNG",W/2-27,15,54,Math.round(54*352/520))}catch(e){trk("BRUNO LUAH",W/2,34,3,"c",22,GOLD2)}
+    y=58;
+    trk("PROPOSTA COMERCIAL",W/2,y,2.6,"c",8,GOLD);
+    doc.setFont("times","italic");doc.setFontSize(40);cor(TXT);doc.text("Orçamento",W/2,y+17,{align:"center"});
+    doc.setFont("times","italic");doc.setFontSize(15);cor(GOLD2);doc.text(d.fmt,W/2,y+27,{align:"center"});
+    if(d.cli){doc.setFont("helvetica","normal");doc.setFontSize(9);cor(MUT);doc.text("Preparada para "+d.cli,W/2,y+34,{align:"center"})}
+    orn(y+(d.cli?41:36));
+    y+=52;
+    /* detalhes em 3 colunas */
+    var cwv=[0.85,1.3,0.85],cws=(R-L)/3,cols=[["EVENTO",[d.tipo||"Apresentação musical"]],["DATA",null],["LOCAL",null]];
+    var cxs=[],ax=L;cwv.forEach(function(k){cxs.push([ax,cws*k]);ax+=cws*k});
+    doc.setFont("times","normal");doc.setFontSize(13.5);
+    cols[1][1]=[d.data].concat(d.hora?["às "+fh(d.hora)]:[]);
+    cols[0][1]=doc.splitTextToSize(d.tipo||"Apresentação musical",cxs[0][1]-8);
+    cols[2][1]=doc.splitTextToSize(d.loc,cxs[2][1]-8);
+    var nl=0;cols.forEach(function(c){c[1]=c[1].reduce(function(a,t){return a.concat(doc.splitTextToSize(t,cws*1.3-8))},[]);nl=Math.max(nl,c[1].length)});
+    cols.forEach(function(c,i){var cx=cxs[i][0]+cxs[i][1]/2;trk(c[0],cx,y,2.2,"c",7.5,GOLD);doc.setFont("times","normal");doc.setFontSize(13.5);cor(TXT);c[1].forEach(function(t,k){doc.text(t,cx,y+8+k*6,{align:"center"})});
+      if(i>0){doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.2);doc.line(cxs[i][0],y-4,cxs[i][0],y+4+nl*6)}});
+    y+=14+nl*6;
+    orn(y);y+=12;
+    trk("O QUE ESTÁ INCLUSO",W/2,y,2.4,"c",8,GOLD);y+=9;
+    doc.setFont("helvetica","normal");doc.setFontSize(10.5);
     var itens=d.linhas.slice();if(d.dur)itens.unshift("Duração: "+d.dur+".");
-    itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-7);need(w.length*5.8+3);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("•",L,y);doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","normal");doc.text(w,L+6,y);y+=w.length*5.8+3});
-    /* fornecedores */
+    itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-9);need(w.length*5.2+3);losango(L+1.5,y-1.2,1.1);doc.setFont("helvetica","normal");doc.setFontSize(10.5);cor(TXT);doc.text(w,L+7,y);y+=w.length*5.2+2.6});
     var fs=d.forns||[],showV=numPdf(d.val),fsum=0;fs.forEach(function(f){fsum+=f.valor});
     if(fs.length){
-      y+=3;need(30);doc.setDrawColor(215,215,215);doc.setLineWidth(0.3);doc.line(L,y,R,y);y+=10;
-      rot("ESTRUTURA E SERVIÇOS ADICIONAIS",L,y);y+=8;
+      y+=4;need(36);orn(y);y+=11;
+      trk("ESTRUTURA E SERVIÇOS ADICIONAIS",W/2,y,2.4,"c",8,GOLD);y+=9;
       fs.forEach(function(f){
         var tt=(f.titulo||"Estrutura e serviços")+(f.mostrar&&f.nome?" · "+f.nome:"");
-        doc.setFont("helvetica","bold");doc.setFontSize(12);var tw=doc.splitTextToSize(tt,R-L-45);
-        need(tw.length*5.8+6);
-        doc.setTextColor(INK[0],INK[1],INK[2]);doc.text(tw,L,y);
-        doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text("R$ "+brl(f.valor),R,y,{align:"right"});y+=tw.length*5.8+1;
-        doc.setFont("helvetica","normal");doc.setFontSize(10.5);
-        f.itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-12);need(w.length*5+2);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text("–",L+2,y);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);doc.text(w,L+8,y);y+=w.length*5+1.5});
-        y+=4});
-    }
-    /* valor */
+        doc.setFont("times","bold");doc.setFontSize(13.5);var tw=doc.splitTextToSize(tt,R-L-42);
+        need(tw.length*6+8);
+        cor(TXT);doc.text(tw,L,y);doc.setFont("times","bold");cor(GOLD2);doc.text("R$ "+brl(f.valor),R,y,{align:"right"});
+        var ty=y;y+=tw.length*6;
+        doc.setDrawColor(70,62,40);doc.setLineWidth(0.15);doc.line(L,y-3.6,R,y-3.6);y+=0.5;
+        doc.setFont("helvetica","normal");doc.setFontSize(9.5);
+        f.itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-12);need(w.length*4.7+2);losango(L+2,y-1.1,0.9);doc.setFont("helvetica","normal");doc.setFontSize(9.5);cor(MUT);doc.text(w,L+7,y);y+=w.length*4.7+1.6});
+        y+=5})}
+    /* investimento */
     var tot=showV+fsum,sinal=d.sinal?Math.round(tot*d.sinal)/100:0;
-    y+=2;
-    if(fs.length){
-      need(26);doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);
-      doc.text("Apresentação musical",L,y);doc.text("R$ "+brl(showV),R,y,{align:"right"});y+=6;
-      doc.text("Estrutura e serviços adicionais",L,y);doc.text("R$ "+brl(fsum),R,y,{align:"right"});y+=6;
-      doc.setDrawColor(215,215,215);doc.line(L,y-2,R,y-2);y+=4}
-    need(38);
-    doc.setFillColor(12,12,12);doc.roundedRect(L,y,R-L,28,2,2,"F");
-    doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(fs.length?"INVESTIMENTO TOTAL":"INVESTIMENTO",L+8,y+9);
-    doc.setTextColor(255,255,255);doc.setFontSize(25);doc.text("R$ "+brl(tot),L+8,y+21);
-    if(sinal){doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(225,225,225);
-      doc.text("Reserva da data com sinal de "+d.sinal+"%",R-8,y+12,{align:"right"});
-      doc.setFont("helvetica","bold");doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFontSize(13);doc.text("R$ "+brl(sinal),R-8,y+20,{align:"right"})}
-    y+=37;
-    doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);
+    y+=3;
+    if(fs.length){need(40);doc.setFont("helvetica","normal");doc.setFontSize(10);cor(MUT);
+      doc.text("Apresentação musical",L+14,y);doc.text("R$ "+brl(showV),R-14,y,{align:"right"});y+=6.5;
+      doc.text("Estrutura e serviços adicionais",L+14,y);doc.text("R$ "+brl(fsum),R-14,y,{align:"right"});y+=4}
+    need(52);
+    doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.3);doc.line(L,y,R,y);
+    trk(fs.length?"INVESTIMENTO TOTAL":"INVESTIMENTO",W/2,y+10,2.6,"c",8,GOLD);
+    doc.setFont("times","bold");doc.setFontSize(38);cor(GOLD2);doc.text("R$ "+brl(tot),W/2,y+27,{align:"center"});
+    if(sinal){doc.setFont("helvetica","normal");doc.setFontSize(9.5);cor(MUT);doc.text("Reserva da data com sinal de "+d.sinal+"%  ·  R$ "+brl(sinal),W/2,y+33,{align:"center"})}
+    doc.line(L,y+37,R,y+37);y+=45;
     var cond=[];
-    if(sinal)cond.push("Pagamento: sinal de "+d.sinal+"% (R$ "+brl(sinal)+") para reservar a data e saldo de R$ "+brl(tot-sinal)+" até o dia do evento.");
+    if(sinal)cond.push("Sinal de "+d.sinal+"% (R$ "+brl(sinal)+") para reservar a data e saldo de R$ "+brl(tot-sinal)+" até o dia do evento.");
     if(d.pix)cond.push("Chave PIX: "+d.pix);
     cond.push("Proposta válida por "+(d.validade||"7 dias")+". A data só fica reservada após a confirmação do sinal.");
     if(d.obs)cond.push("Obs.: "+d.obs);
-    cond.forEach(function(t){var w=doc.splitTextToSize(t,R-L-5);need(w.length*4.6+2);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);doc.text("–",L,y);doc.text(w,L+5,y);y+=w.length*4.6+2});
+    cond.forEach(function(t){var w=doc.splitTextToSize(t,R-L-10);need(w.length*4.3+2);doc.setFont("helvetica","normal");doc.setFontSize(8.8);cor(MUT);doc.text(w,W/2,y,{align:"center"});y+=w.length*4.3+2});
     var np=doc.getNumberOfPages();
     for(var pg=1;pg<=np;pg++){doc.setPage(pg);
-      doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]);doc.rect(0,277,W,0.8,"F");
-      doc.setFillColor(12,12,12);doc.rect(0,277.8,W,19.2,"F");
-      doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text("Para reservar a data, responda esta mensagem.",W/2,285,{align:"center"});
-      doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text("Bruno Luah · Luah Produções e Eventos · 71 99403-5546 · luahproducao@gmail.com"+(np>1?"  ·  "+pg+"/"+np:""),W/2,291,{align:"center"})}
+      doc.setFillColor(BG[0],BG[1],BG[2]);doc.rect(12,266,W-24,H-12-266-2,"F");
+      doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.2);doc.line(W/2-30,268,W/2+30,268);
+      doc.setFont("times","italic");doc.setFontSize(12);cor(TXT);doc.text("Para reservar a data, responda esta mensagem.",W/2,275,{align:"center"});
+      trk("LUAH PRODUÇÕES E EVENTOS  ·  71 99403-5546  ·  LUAHPRODUCAO@GMAIL.COM",W/2,282,0.6,"c",7,GOLD,"helvetica","normal");
+      trk("CNPJ 50.918.489/0001-53"+(np>1?"   ·   "+pg+"/"+np:""),W/2,286.2,0.6,"c",6.5,MUT,"helvetica","normal")}
     return doc;
   }
 
@@ -784,6 +786,20 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
     s.onerror=erro;document.head.appendChild(s)}
   function juntaLinha(p){p.sort(function(a,b){return a.x-b.x});var o="",ult=null;p.forEach(function(i){var t=i.s.trim();if(ult&&i.x-(ult.x+ult.w)>=Math.max(1.5,0.15*(i.h||10)))o+=" ";o+=t;ult=i});return o}
   function agrupa(its,tol){its=its.slice().sort(function(a,b){return b.y-a.y||a.x-b.x});var ls=[];its.forEach(function(i){var l=ls.length?ls[ls.length-1]:null;if(l&&Math.abs(l.y-i.y)<=tol)l.p.push(i);else ls.push({y:i.y,p:[i]})});return ls}
+  var TESS="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js";
+  function carregarTess(ok,erro){
+    if(window.Tesseract)return ok(window.Tesseract);
+    var s=document.createElement("script");s.src=TESS;s.onload=function(){ok(window.Tesseract)};s.onerror=erro;document.head.appendChild(s)}
+  function reduzImg(file){
+    return new Promise(function(ok,er){
+      var u=URL.createObjectURL(file),im=new Image();
+      im.onload=function(){var m=2400,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+        var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):er(new Error("img"))},"image/png")};
+      im.onerror=function(){URL.revokeObjectURL(u);er(new Error("img"))};im.src=u})}
+  async function imgTexto(file,prog){
+    var T=await new Promise(function(ok,er){carregarTess(ok,function(){er(new Error("tess"))})});
+    var blob=await reduzImg(file),w=await T.createWorker("por",1,{logger:function(m){if(prog&&m.status==="recognizing text")prog(Math.round(m.progress*100))}});
+    try{var r=await w.recognize(blob);return r.data.text||""}finally{try{await w.terminate()}catch(e){}}}
   async function pdfTexto(file){
     var L=await new Promise(function(ok,er){carregarPdfJs(ok,function(){er(new Error("pdfjs"))})});
     var pdf=await L.getDocument({data:await file.arrayBuffer()}).promise,out=[];
@@ -807,9 +823,9 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
       linhas.sort(function(a,b){return b.y-a.y});
       linhas.forEach(function(l){out.push(l.t)})}
     return out.join("\n")}
-  var MONEY=/R\$\s*:?\s*(\*+|\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:,\d{2})?)/gi;
+  var MONEY=/R\$\s*:?\s*([*+x]{2,}|\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:,\d{2})?)/gi;
   function moeda(s){var m=/(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:,\d{2})?)/.exec(s);return m?numBR(m[1]):null}
-  function limpaItem(d){d=d.replace(/\s+/g," ").replace(/\.\s*\+/g," +").replace(/\s+/g," ").replace(/\s+([.,;])/g,"$1").replace(/[\s.,;:-]+$/,"").trim();return d?d.charAt(0).toUpperCase()+d.slice(1):d}
+  function limpaItem(d){d=d.replace(/\s+/g," ").replace(/\.\s*\+/g," +").replace(/\s+/g," ").replace(/\s[A-Za-z]?\.+(?=\s)/g," ").replace(/\s+([.,;])/g,"$1").replace(/(\s+[A-Za-z]?\.)+\s*$/,"").replace(/[\s.,;:-]+$/,"").replace(/\s+/g," ").trim();return d?d.charAt(0).toUpperCase()+d.slice(1):d}
   function lerForn(t){
     var ls=t.split(/\r?\n/).map(function(s){return s.replace(/\s+/g," ").trim()}).filter(Boolean),r={nome:"",itens:[],total:null},m,i;
     for(i=0;i<ls.length&&!r.nome;i++){if((m=/^(.*?)\s*CNPJ\b/i.exec(ls[i]))&&m[1].trim().length>2)r.nome=m[1].replace(/[-–:,]+$/,"").trim().split(/\s+/).map(function(w){return w.length>3&&w===w.toUpperCase()?w.charAt(0)+w.slice(1).toLowerCase():w}).join(" ")}
@@ -824,8 +840,8 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
     if(ini>-1){for(i=ini+1;i<ls.length;i++){if(/^(sub\s*total|total|desconto)\b/i.test(ls[i])){fim=i;break}}
       var pend="";
       for(i=ini+1;i<fim;i++){
-        var L=ls[i],tem=/R\$/i.test(L),L2=L.replace(MONEY,"").replace(/\s+/g," ").trim(),q=/^(\d{1,3})\s+(.+)$/.exec(L2);
-        if(q){var d=(pend?pend+" ":"")+q[2];pend="";d=limpaItem(d);if(d)r.itens.push((+q[1]>1?(+q[1])+"x ":"")+d)}
+        var L=ls[i],tem=/R\$/i.test(L),L2=L.replace(MONEY,"").replace(/R\$:?/gi,"").replace(/\s+/g," ").trim(),q=/^((?=[0-9oOlI]*\d)[0-9oOlI]{1,3})\s+(.+)$/.exec(L2);
+        if(q){var qn=parseInt(q[1].replace(/[oO]/g,"0").replace(/[lI]/g,"1"),10),d=(pend?pend+" ":"")+q[2];pend="";d=limpaItem(d);if(d)r.itens.push((qn>1?qn+"x ":"")+d)}
         else if(!tem&&L2){pend+=(pend?" ":"")+L2}}
       if(pend)r.itens.push(limpaItem(pend))}
     else{ls.forEach(function(L){if(/R\$/i.test(L)&&!/total|desconto/i.test(L)){var L2=L.replace(MONEY,"").replace(/[-–:]+\s*$/,"").trim(),q=/^(\d{1,3})\s*x?\s+(.+)$/i.exec(L2),d=limpaItem(q?q[2]:L2);if(d)r.itens.push((q&&+q[1]>1?(+q[1])+"x ":"")+d)}})}
@@ -845,7 +861,7 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
   function addForn(){
     var c=document.createElement("div");c.className="forn";
     c.style.cssText="border:1px solid rgba(201,162,74,.35);padding:1rem;margin:0 0 1.2rem;display:grid;gap:.9rem";
-    c.innerHTML='<label>Anexar a proposta do fornecedor (PDF)<input type="file" class="f_arq" accept="application/pdf,.pdf"></label>'+
+    c.innerHTML='<label>Anexar a proposta do fornecedor (PDF ou foto)<input type="file" class="f_arq" accept="application/pdf,.pdf,image/*"></label>'+
       '<label>…ou cole o texto da proposta<textarea class="f_cola" style="min-height:5rem" placeholder="Cole aqui o texto enviado pelo fornecedor"></textarea></label>'+
       '<button type="button" class="btn f_ler">Ler texto colado</button>'+
       '<p class="hint f_msg" style="min-height:1.2em;margin:0"></p>'+
@@ -869,9 +885,11 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
     fq(c,".f_cola").addEventListener("paste",function(){setTimeout(function(){aplica(fq(c,".f_cola").value)},60)});
     fq(c,".f_arq").addEventListener("change",function(){
       var f=this.files&&this.files[0],el=fq(c,".f_msg");if(!f)return;
-      el.style.color="";el.textContent="Lendo o PDF…";
-      pdfTexto(f).then(function(t){if(!t.trim()){el.style.color="#e08a8a";el.textContent="Este PDF não tem texto selecionável (pode ser uma foto). Cole o texto ou preencha à mão.";return}fq(c,".f_cola").value=t;aplica(t)})
-        .catch(function(){el.style.color="#e08a8a";el.textContent="Não foi possível ler o PDF (sem internet?). Cole o texto ou preencha à mão."})});
+      var img=/^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name);
+      el.style.color="";el.textContent=img?"Lendo a imagem… (pode levar alguns segundos)":"Lendo o PDF…";
+      (img?imgTexto(f,function(p){el.textContent="Lendo a imagem… "+p+"%"}):pdfTexto(f))
+        .then(function(t){if(!t.trim()){el.style.color="#e08a8a";el.textContent=img?"Não consegui ler texto nesta imagem. Tente uma foto mais nítida e reta, cole o texto ou preencha à mão.":"Este PDF não tem texto selecionável (pode ser uma foto). Anexe como imagem, cole o texto ou preencha à mão.";return}fq(c,".f_cola").value=t;aplica(t)})
+        .catch(function(){el.style.color="#e08a8a";el.textContent="Não foi possível ler o arquivo (sem internet?). Cole o texto ou preencha à mão."})});
     fq(c,".f_custo").addEventListener("input",function(){var v=fq(c,".f_valor");if(!v.dataset.mexeu)v.value=this.value});
     fq(c,".f_valor").addEventListener("input",function(){this.dataset.mexeu="1"});
     fq(c,".f_rem").addEventListener("click",function(){c.remove();atualizaForn()});
