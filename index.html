@@ -474,6 +474,13 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
           <label>Validade da proposta<input id="p_validade" value="7 dias" autocomplete="off"></label>
           <label>Chave PIX (opcional)<input id="p_pix" placeholder="CNPJ, e-mail ou telefone" autocomplete="off"></label>
         </div>
+        <fieldset style="border:1px solid rgba(201,162,74,.35);padding:1.1rem;margin:0">
+          <legend style="color:var(--gold2);padding:0 .5rem">Fornecedores e serviços de terceiros (opcional)</legend>
+          <p class="hint" style="margin:0 0 1rem">Anexe a proposta do fornecedor (PDF) ou cole o texto: o app lê o valor e os itens e inclui na proposta do show.</p>
+          <div id="p_forn_list"></div>
+          <button type="button" class="btn" id="p_forn_add">+ Adicionar proposta de fornecedor</button>
+          <p id="p_forn_resumo" class="hint" style="margin:1rem 0 0"></p>
+        </fieldset>
         <label>Observações (opcional)<textarea id="p_obs" style="min-height:4.5rem"></textarea></label>
         <label style="display:flex;align-items:center;gap:.7rem;color:var(--white);font-size:1rem"><input type="checkbox" id="p_fin" checked style="width:auto;height:auto"> Registrar no financeiro como orçamento em aberto</label>
         <div class="actions">
@@ -600,23 +607,21 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
     var doc=new J({unit:"mm",format:"a4"}),W=210,L=18,R=W-L,y,GOLD=[201,162,74],INK=[22,22,22],GRAY=[110,110,110];
     var img=null;try{img=document.querySelector("footer img").src}catch(e){}
     try{if(img){doc.setGState(new doc.GState({opacity:0.07}));doc.addImage(img,"PNG",W/2-58,120,116,Math.round(116*352/520));doc.setGState(new doc.GState({opacity:1}))}}catch(e){}
-    /* cabeçalho preto */
     doc.setFillColor(12,12,12);doc.rect(0,0,W,46,"F");
     doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]);doc.rect(0,46,W,1,"F");
     try{if(img)doc.addImage(img,"PNG",L-4,6,50,Math.round(50*352/520))}catch(e){doc.setTextColor(255,255,255);doc.setFont("helvetica","normal");doc.setFontSize(26);doc.text("Bruno Luah",L,26)}
     doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Luah Produções e Eventos",R,17,{align:"right"});
     doc.setTextColor(235,235,235);doc.setFont("helvetica","normal");doc.setFontSize(9.5);
     doc.text("WhatsApp 71 99403-5546",R,25,{align:"right"});doc.text("luahproducao@gmail.com",R,30.5,{align:"right"});doc.text("CNPJ 50.918.489/0001-53",R,36,{align:"right"});
-    /* título */
     doc.setTextColor(INK[0],INK[1],INK[2]);
     y=62;
     if(d.cli){doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);doc.text("Proposta para "+d.cli,W/2,y-6,{align:"center"});doc.setTextColor(INK[0],INK[1],INK[2])}
     doc.setFont("helvetica","bold");doc.setFontSize(23);doc.text("Orçamento · Apresentação Musical",W/2,y+4,{align:"center"});
     doc.setFont("helvetica","italic");doc.setFontSize(15);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);doc.text(d.fmt,W/2,y+13,{align:"center"});
     doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.8);doc.line(W/2-18,y+19,W/2+18,y+19);
-    /* detalhes */
     var c2=W/2+4;y=y+32;
     function rot(t,x,yy){doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text(t,x,yy)}
+    function need(h){if(y+h>268){doc.addPage();y=22}}
     rot("EVENTO",L,y);rot("DATA E HORÁRIO",c2,y);
     doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","bold");doc.setFontSize(13.5);
     doc.text(d.tipo||"Apresentação musical",L,y+7);
@@ -625,33 +630,54 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
     doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","bold");doc.setFontSize(13.5);
     var ll=doc.splitTextToSize(d.loc,R-L);doc.text(ll,L,y+7);y+=7+ll.length*6;
     doc.setDrawColor(215,215,215);doc.setLineWidth(0.3);doc.line(L,y+3,R,y+3);y+=13;
-    /* incluso */
     rot("O QUE ESTÁ INCLUSO",L,y);y+=8;
     doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","normal");doc.setFontSize(12);
     var itens=d.linhas.slice();if(d.dur)itens.unshift("Duração: "+d.dur+".");
-    itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-7);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFont("helvetica","bold");doc.text("•",L,y);doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","normal");doc.text(w,L+6,y);y+=w.length*5.8+3});
+    itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-7);need(w.length*5.8+3);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("•",L,y);doc.setTextColor(INK[0],INK[1],INK[2]);doc.setFont("helvetica","normal");doc.text(w,L+6,y);y+=w.length*5.8+3});
+    /* fornecedores */
+    var fs=d.forns||[],showV=numPdf(d.val),fsum=0;fs.forEach(function(f){fsum+=f.valor});
+    if(fs.length){
+      y+=3;need(30);doc.setDrawColor(215,215,215);doc.setLineWidth(0.3);doc.line(L,y,R,y);y+=10;
+      rot("ESTRUTURA E SERVIÇOS ADICIONAIS",L,y);y+=8;
+      fs.forEach(function(f){
+        var tt=(f.titulo||"Estrutura e serviços")+(f.mostrar&&f.nome?" · "+f.nome:"");
+        doc.setFont("helvetica","bold");doc.setFontSize(12);var tw=doc.splitTextToSize(tt,R-L-45);
+        need(tw.length*5.8+6);
+        doc.setTextColor(INK[0],INK[1],INK[2]);doc.text(tw,L,y);
+        doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text("R$ "+brl(f.valor),R,y,{align:"right"});y+=tw.length*5.8+1;
+        doc.setFont("helvetica","normal");doc.setFontSize(10.5);
+        f.itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-12);need(w.length*5+2);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text("–",L+2,y);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);doc.text(w,L+8,y);y+=w.length*5+1.5});
+        y+=4});
+    }
     /* valor */
-    y+=4;var tot=numPdf(d.val),sinal=d.sinal?Math.round(tot*d.sinal)/100:0;
+    var tot=showV+fsum,sinal=d.sinal?Math.round(tot*d.sinal)/100:0;
+    y+=2;
+    if(fs.length){
+      need(26);doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);
+      doc.text("Apresentação musical",L,y);doc.text("R$ "+brl(showV),R,y,{align:"right"});y+=6;
+      doc.text("Estrutura e serviços adicionais",L,y);doc.text("R$ "+brl(fsum),R,y,{align:"right"});y+=6;
+      doc.setDrawColor(215,215,215);doc.line(L,y-2,R,y-2);y+=4}
+    need(38);
     doc.setFillColor(12,12,12);doc.roundedRect(L,y,R-L,28,2,2,"F");
-    doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("INVESTIMENTO",L+8,y+9);
-    doc.setTextColor(255,255,255);doc.setFontSize(25);doc.text("R$ "+d.val,L+8,y+21);
+    doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(fs.length?"INVESTIMENTO TOTAL":"INVESTIMENTO",L+8,y+9);
+    doc.setTextColor(255,255,255);doc.setFontSize(25);doc.text("R$ "+brl(tot),L+8,y+21);
     if(sinal){doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(225,225,225);
       doc.text("Reserva da data com sinal de "+d.sinal+"%",R-8,y+12,{align:"right"});
       doc.setFont("helvetica","bold");doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.setFontSize(13);doc.text("R$ "+brl(sinal),R-8,y+20,{align:"right"})}
     y+=37;
-    /* condições */
     doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);
     var cond=[];
     if(sinal)cond.push("Pagamento: sinal de "+d.sinal+"% (R$ "+brl(sinal)+") para reservar a data e saldo de R$ "+brl(tot-sinal)+" até o dia do evento.");
     if(d.pix)cond.push("Chave PIX: "+d.pix);
     cond.push("Proposta válida por "+(d.validade||"7 dias")+". A data só fica reservada após a confirmação do sinal.");
     if(d.obs)cond.push("Obs.: "+d.obs);
-    cond.forEach(function(t){var w=doc.splitTextToSize(t,R-L-5);doc.text("–",L,y);doc.text(w,L+5,y);y+=w.length*4.6+2});
-    /* rodapé */
-    doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]);doc.rect(0,277,W,0.8,"F");
-    doc.setFillColor(12,12,12);doc.rect(0,277.8,W,19.2,"F");
-    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text("Para reservar a data, responda esta mensagem.",W/2,285,{align:"center"});
-    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text("Bruno Luah · Luah Produções e Eventos · 71 99403-5546 · luahproducao@gmail.com",W/2,291,{align:"center"});
+    cond.forEach(function(t){var w=doc.splitTextToSize(t,R-L-5);need(w.length*4.6+2);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(GRAY[0],GRAY[1],GRAY[2]);doc.text("–",L,y);doc.text(w,L+5,y);y+=w.length*4.6+2});
+    var np=doc.getNumberOfPages();
+    for(var pg=1;pg<=np;pg++){doc.setPage(pg);
+      doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]);doc.rect(0,277,W,0.8,"F");
+      doc.setFillColor(12,12,12);doc.rect(0,277.8,W,19.2,"F");
+      doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text("Para reservar a data, responda esta mensagem.",W/2,285,{align:"center"});
+      doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(GOLD[0],GOLD[1],GOLD[2]);doc.text("Bruno Luah · Luah Produções e Eventos · 71 99403-5546 · luahproducao@gmail.com"+(np>1?"  ·  "+pg+"/"+np:""),W/2,291,{align:"center"})}
     return doc;
   }
 
@@ -748,6 +774,112 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
   g("p_ler").addEventListener("click",lerTexto);
   g("p_cola").addEventListener("paste",function(){setTimeout(lerTexto,60)});
 
+  /* ===== fornecedores / serviços de terceiros ===== */
+  var PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  function carregarPdfJs(ok,erro){
+    if(window.pdfjsLib&&window.pdfjsLib.getDocument)return ok(window.pdfjsLib);
+    var s=document.createElement("script");s.src=PDFJS+"pdf.min.js";
+    s.onload=function(){var L=window.pdfjsLib;
+      fetch(PDFJS+"pdf.worker.min.js").then(function(r){return r.blob()}).then(function(b){L.GlobalWorkerOptions.workerSrc=URL.createObjectURL(b)}).catch(function(){L.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js"}).then(function(){ok(L)})};
+    s.onerror=erro;document.head.appendChild(s)}
+  function juntaLinha(p){p.sort(function(a,b){return a.x-b.x});var o="",ult=null;p.forEach(function(i){var t=i.s.trim();if(ult&&i.x-(ult.x+ult.w)>=Math.max(1.5,0.15*(i.h||10)))o+=" ";o+=t;ult=i});return o}
+  function agrupa(its,tol){its=its.slice().sort(function(a,b){return b.y-a.y||a.x-b.x});var ls=[];its.forEach(function(i){var l=ls.length?ls[ls.length-1]:null;if(l&&Math.abs(l.y-i.y)<=tol)l.p.push(i);else ls.push({y:i.y,p:[i]})});return ls}
+  async function pdfTexto(file){
+    var L=await new Promise(function(ok,er){carregarPdfJs(ok,function(){er(new Error("pdfjs"))})});
+    var pdf=await L.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+    for(var n=1;n<=pdf.numPages;n++){
+      var tc=await(await pdf.getPage(n)).getTextContent(),its=tc.items.filter(function(i){return i.str&&i.str.trim()}).map(function(i){return{s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0,h:i.height||10}}),linhas=[];
+      var hd=its.filter(function(i){return /^(quantidade|qtd\.?)$/i.test(i.s.trim())})[0],vh=its.filter(function(i){return /^valor\b/i.test(i.s.trim())&&hd&&Math.abs(i.y-hd.y)<4})[0];
+      if(hd){
+        var an=its.filter(function(i){return /^\d{1,3}$/.test(i.s.trim())&&Math.abs(i.x-hd.x)<45&&i.y<hd.y-5}).sort(function(a,b){return b.y-a.y});
+        if(an.length){
+          var fimY=null;its.forEach(function(i){if(i.y<an[an.length-1].y-5&&/^(sub\s*total|total|desconto)/i.test(i.s.trim())&&(fimY===null||i.y>fimY))fimY=i.y});
+          if(fimY===null)fimY=an[an.length-1].y-30;
+          var vx=vh?vh.x-15:1e9,usados={};
+          an.forEach(function(a,k){
+            var top=k===0?hd.y-6:(an[k-1].y+a.y)/2,bot=k===an.length-1?(a.y+fimY)/2:(a.y+an[k+1].y)/2,desc=[],din=[];
+            its.forEach(function(i,ix){if(i===a||i.y>top||i.y<=bot||i.x<=a.x+4||i.y>=hd.y-3)return;usados[ix]=1;(i.x>=vx?din:desc).push(i)});
+            usados[its.indexOf(a)]=1;
+            var d=agrupa(desc,3).map(function(l){return juntaLinha(l.p)}).join(" "),m=juntaLinha(din.sort(function(p,q){return p.x-q.x}));
+            linhas.push({y:a.y,t:a.s.trim()+" "+d+" "+m})});
+          its=its.filter(function(i,ix){return!usados[ix]})}}
+      agrupa(its,3).forEach(function(l){linhas.push({y:l.y,t:juntaLinha(l.p)})});
+      linhas.sort(function(a,b){return b.y-a.y});
+      linhas.forEach(function(l){out.push(l.t)})}
+    return out.join("\n")}
+  var MONEY=/R\$\s*:?\s*(\*+|\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:,\d{2})?)/gi;
+  function moeda(s){var m=/(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:,\d{2})?)/.exec(s);return m?numBR(m[1]):null}
+  function limpaItem(d){d=d.replace(/\s+/g," ").replace(/\.\s*\+/g," +").replace(/\s+/g," ").replace(/\s+([.,;])/g,"$1").replace(/[\s.,;:-]+$/,"").trim();return d?d.charAt(0).toUpperCase()+d.slice(1):d}
+  function lerForn(t){
+    var ls=t.split(/\r?\n/).map(function(s){return s.replace(/\s+/g," ").trim()}).filter(Boolean),r={nome:"",itens:[],total:null},m,i;
+    for(i=0;i<ls.length&&!r.nome;i++){if((m=/^(.*?)\s*CNPJ\b/i.exec(ls[i]))&&m[1].trim().length>2)r.nome=m[1].replace(/[-–:,]+$/,"").trim().split(/\s+/).map(function(w){return w.length>3&&w===w.toUpperCase()?w.charAt(0)+w.slice(1).toLowerCase():w}).join(" ")}
+    var tot=null;
+    ["total\\s*devido","total\\s*geral","total\\s*a\\s*pagar","valor\\s*total","total"].some(function(k){
+      for(var j=ls.length-1;j>=0;j--){if(!/sub\s*total/i.test(ls[j])&&(m=new RegExp("(?:^|\\s)"+k+"\\s*[:\\-]?\\s*R\\$\\s*:?\\s*([\\d.]+,\\d{2}|\\d+)","i").exec(ls[j]))){tot=moeda(m[1]);if(tot)return true}}return false});
+    if(tot===null){for(i=ls.length-1;i>=0&&tot===null;i--){if(/sub\s*total/i.test(ls[i])&&(m=/R\$\s*:?\s*([\d.]+,\d{2})/i.exec(ls[i])))tot=moeda(m[1])}}
+    if(tot===null){var all=[];ls.join("\n").replace(MONEY,function(a,b){var v=moeda(b);if(v)all.push(v);return a});if(all.length)tot=Math.max.apply(null,all)}
+    r.total=tot;
+    var ini=-1,fim=ls.length;
+    for(i=0;i<ls.length;i++){if(/quantidade|qtd/i.test(ls[i])&&/descri/i.test(ls[i])){ini=i;break}}
+    if(ini>-1){for(i=ini+1;i<ls.length;i++){if(/^(sub\s*total|total|desconto)\b/i.test(ls[i])){fim=i;break}}
+      var pend="";
+      for(i=ini+1;i<fim;i++){
+        var L=ls[i],tem=/R\$/i.test(L),L2=L.replace(MONEY,"").replace(/\s+/g," ").trim(),q=/^(\d{1,3})\s+(.+)$/.exec(L2);
+        if(q){var d=(pend?pend+" ":"")+q[2];pend="";d=limpaItem(d);if(d)r.itens.push((+q[1]>1?(+q[1])+"x ":"")+d)}
+        else if(!tem&&L2){pend+=(pend?" ":"")+L2}}
+      if(pend)r.itens.push(limpaItem(pend))}
+    else{ls.forEach(function(L){if(/R\$/i.test(L)&&!/total|desconto/i.test(L)){var L2=L.replace(MONEY,"").replace(/[-–:]+\s*$/,"").trim(),q=/^(\d{1,3})\s*x?\s+(.+)$/i.exec(L2),d=limpaItem(q?q[2]:L2);if(d)r.itens.push((q&&+q[1]>1?(+q[1])+"x ":"")+d)}})}
+    return r}
+  function fornCards(){return [].slice.call(g("p_forn_list").querySelectorAll(".forn"))}
+  function fq(c,s){return c.querySelector(s)}
+  function lerFornCards(){
+    return fornCards().map(function(c){
+      var itens=fq(c,".f_itens").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),custo=numBR(fq(c,".f_custo").value||"0")||0,valor=numBR(fq(c,".f_valor").value||"0")||0;
+      return{nome:fq(c,".f_nome").value.trim(),titulo:fq(c,".f_titulo").value.trim(),mostrar:fq(c,".f_mostrar").checked,itens:itens,custo:custo,valor:valor}
+    }).filter(function(f){return f.valor>0||f.itens.length})}
+  function atualizaForn(){
+    var f=lerFornCards(),cu=0,va=0;f.forEach(function(x){cu+=x.custo;va+=x.valor});
+    var sv=numBR(g("p_val").value||"0")||0,el=g("p_forn_resumo");
+    if(!f.length){el.textContent="";return}
+    el.textContent="Só para vocês (não aparece no PDF): custo dos fornecedores R$ "+brl(cu)+" · cobrado do cliente R$ "+brl(va)+" · margem R$ "+brl(va-cu)+". Total da proposta: R$ "+brl(sv+va)+"."}
+  function addForn(){
+    var c=document.createElement("div");c.className="forn";
+    c.style.cssText="border:1px solid rgba(201,162,74,.35);padding:1rem;margin:0 0 1.2rem;display:grid;gap:.9rem";
+    c.innerHTML='<label>Anexar a proposta do fornecedor (PDF)<input type="file" class="f_arq" accept="application/pdf,.pdf"></label>'+
+      '<label>…ou cole o texto da proposta<textarea class="f_cola" style="min-height:5rem" placeholder="Cole aqui o texto enviado pelo fornecedor"></textarea></label>'+
+      '<button type="button" class="btn f_ler">Ler texto colado</button>'+
+      '<p class="hint f_msg" style="min-height:1.2em;margin:0"></p>'+
+      '<label>Fornecedor (uso interno)<input class="f_nome" autocomplete="off" placeholder="Ex.: Tauã Sonorização"></label>'+
+      '<label>Título no orçamento<input class="f_titulo" autocomplete="off" placeholder="Ex.: Palco, som e toldo"></label>'+
+      '<label>Itens (uma linha por item)<textarea class="f_itens" style="min-height:6rem"></textarea></label>'+
+      '<div class="row"><label>Custo do fornecedor (R$)<input class="f_custo" inputmode="decimal" autocomplete="off" placeholder="3.000,00"></label>'+
+      '<label>Valor para o cliente (R$)<input class="f_valor" inputmode="decimal" autocomplete="off" placeholder="3.000,00"></label></div>'+
+      '<label style="display:flex;align-items:center;gap:.7rem;color:var(--white);font-size:1rem"><input type="checkbox" class="f_mostrar" style="width:auto;height:auto"> Mostrar o nome do fornecedor no PDF</label>'+
+      '<button type="button" class="btn f_rem">Remover este fornecedor</button>';
+    g("p_forn_list").appendChild(c);
+    function aplica(txt){
+      var r=lerForn(txt),m=[];
+      if(r.nome){fq(c,".f_nome").value=r.nome;m.push("fornecedor "+r.nome)}
+      if(r.itens.length){fq(c,".f_itens").value=r.itens.join("\n");m.push(r.itens.length+" item(ns)")}
+      if(r.total!==null){var v=brl(r.total);fq(c,".f_custo").value=v;fq(c,".f_valor").value=v;m.push("valor R$ "+v)}
+      var el=fq(c,".f_msg");el.style.color=m.length?"":"#e08a8a";
+      el.textContent=m.length?"Entendi: "+m.join(" · ")+". Confira e ajuste os campos abaixo (o valor para o cliente pode incluir sua margem).":"Não consegui ler esta proposta. Preencha os campos abaixo à mão.";
+      atualizaForn()}
+    fq(c,".f_ler").addEventListener("click",function(){aplica(fq(c,".f_cola").value)});
+    fq(c,".f_cola").addEventListener("paste",function(){setTimeout(function(){aplica(fq(c,".f_cola").value)},60)});
+    fq(c,".f_arq").addEventListener("change",function(){
+      var f=this.files&&this.files[0],el=fq(c,".f_msg");if(!f)return;
+      el.style.color="";el.textContent="Lendo o PDF…";
+      pdfTexto(f).then(function(t){if(!t.trim()){el.style.color="#e08a8a";el.textContent="Este PDF não tem texto selecionável (pode ser uma foto). Cole o texto ou preencha à mão.";return}fq(c,".f_cola").value=t;aplica(t)})
+        .catch(function(){el.style.color="#e08a8a";el.textContent="Não foi possível ler o PDF (sem internet?). Cole o texto ou preencha à mão."})});
+    fq(c,".f_custo").addEventListener("input",function(){var v=fq(c,".f_valor");if(!v.dataset.mexeu)v.value=this.value});
+    fq(c,".f_valor").addEventListener("input",function(){this.dataset.mexeu="1"});
+    fq(c,".f_rem").addEventListener("click",function(){c.remove();atualizaForn()});
+    c.addEventListener("input",atualizaForn);
+    return c}
+  g("p_forn_add").addEventListener("click",function(){addForn().scrollIntoView({behavior:"smooth",block:"center"})});
+  g("p_val").addEventListener("input",atualizaForn);
+
   async function enviarFin(d){
     var key=(localStorage.getItem("luah_jb_key")||"").trim(),bin=(localStorage.getItem("luah_jb_bin")||"").trim();
     if(!key||!bin)return "Não registrado no financeiro: abra o app financeiro neste aparelho e entre uma vez para liberar o envio.";
@@ -764,9 +896,9 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
       }
       if(!rec||typeof rec!=="object"||(!rec.shows&&!rec.fin&&!rec.equipe))return "Não foi possível ler o financeiro com segurança. O orçamento não foi registrado.";
       var id="orc"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-      var valor=Number(d.val.split(".").join("").replace(",","."))||0;
+      var valorShow=Number(d.val.split(".").join("").replace(",","."))||0,fs=d.forns||[],cust=0,vcli=0;fs.forEach(function(f){cust+=f.custo;vcli+=f.valor});var valor=valorShow+vcli;
       rec.orcamentos=rec.orcamentos||{};
-      rec.orcamentos[id]={id:id,cliente:d.cli||"",local:d.locReal||"",dataEvento:d.dataIso,hora:d.hora||"",tipoEvento:d.tipo||"",formato:d.fmt,descricao:d.linhas,valor:valor,obs:d.obs||"",status:"aberto",criadoEm:new Date().toISOString().slice(0,10),origem:"site"};
+      rec.orcamentos[id]={id:id,cliente:d.cli||"",local:d.locReal||"",dataEvento:d.dataIso,hora:d.hora||"",tipoEvento:d.tipo||"",formato:d.fmt,descricao:d.linhas,valor:valor,valorShow:valorShow,custoFornecedores:cust,fornecedores:fs.map(function(f){return{nome:f.nome,titulo:f.titulo,custo:f.custo,valor:f.valor}}),obs:d.obs||"",status:"aberto",criadoEm:new Date().toISOString().slice(0,10),origem:"site"};
       var h2={"Content-Type":"application/json","X-Bin-Versioning":"false"};
       Object.keys(hdr).forEach(function(k){h2[k]=hdr[k]});
       var w=await fetch(base,{method:"PUT",headers:h2,body:JSON.stringify(rec)});
@@ -778,7 +910,7 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
   var LEGENDA="Orçamento & Proposta - Bruno Luah";
   function gerar(compartilhar){
     var d={cli:g("p_cli").value.trim(),fmt:g("p_fmt").value,loc:g("p_loc").value.trim(),dataIso:g("p_data").value,hora:g("p_hora").value,dur:g("p_dur").value.trim(),sinal:Math.min(100,Math.max(0,parseInt(g("p_sinal").value,10)||0)),validade:g("p_validade").value.trim(),pix:g("p_pix").value.trim(),tipo:g("p_tipo").value.trim(),val:valor(g("p_val").value),obs:g("p_obs").value.trim(),
-      linhas:g("p_desc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean)};
+      linhas:g("p_desc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),forns:lerFornCards()};
     if(!d.dataIso||!d.val||!d.linhas.length){st("Preencha data, valor e ao menos um tópico da descrição.",true);return}
     d.locReal=d.loc;if(!d.loc)d.loc="Local a definir";
     d.data=dataExt(d.dataIso);
