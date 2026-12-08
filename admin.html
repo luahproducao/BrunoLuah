@@ -281,6 +281,7 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
           <p id="p_forn_resumo" class="hint" style="margin:1rem 0 0"></p>
         </fieldset>
         <label>Observações (opcional)<textarea id="p_obs" style="min-height:4.5rem"></textarea></label>
+        <label style="display:flex;align-items:center;gap:.7rem;color:var(--white);font-size:1rem"><input type="checkbox" id="p_claro" style="width:auto;height:auto"> PDF em cor clara (fundo branco, bom para imprimir)</label>
         <label style="display:flex;align-items:center;gap:.7rem;color:var(--white);font-size:1rem"><input type="checkbox" id="p_fin" checked style="width:auto;height:auto"> Registrar no financeiro como orçamento em aberto</label>
         <div class="actions">
           <button type="button" class="btn solid" id="p_gerar">Gerar PDF</button>
@@ -465,7 +466,7 @@ self.onmessage=async(ev)=>{
   function numPdf(v){var s=String(v).replace(/\./g,"").replace(",",".");return parseFloat(s)||0}
   function brl(n){return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
   function montar(J,d){
-    var doc=new J({unit:"mm",format:"a4"}),W=210,H=297,L=24,R=W-L,y,GOLD=[201,162,74],GOLD2=[232,201,122],BG=[10,10,10],TXT=[236,232,222],MUT=[160,156,148];
+    var doc=new J({unit:"mm",format:"a4"}),W=210,H=297,L=24,R=W-L,y,GOLD=[201,162,74],GOLD2=[232,201,122],BG=[10,10,10],TXT=[236,232,222],MUT=[160,156,148];var LINHA=[70,62,40];if(d.claro){BG=[252,249,242];TXT=[36,31,24];MUT=[108,102,92];GOLD=[160,122,34];GOLD2=[138,101,18];LINHA=[222,212,188]}
     var img=null;try{img=document.querySelector("footer img").src}catch(e){}
     function cor(c){doc.setTextColor(c[0],c[1],c[2])}
     function trk(t,x,yy,cs,al,fs,c,fam,sty){doc.setFont(fam||"helvetica",sty||"bold");doc.setFontSize(fs);cor(c);var w=doc.getTextWidth(t)+cs*(t.length-1);var xx=al==="c"?x-w/2:al==="r"?x-w:x;doc.setCharSpace(cs);doc.text(t,xx,yy);doc.setCharSpace(0);return w}
@@ -512,7 +513,7 @@ self.onmessage=async(ev)=>{
         need(tw.length*6+8);
         cor(TXT);doc.text(tw,L,y);doc.setFont("times","bold");cor(GOLD2);doc.text("R$ "+brl(f.valor),R,y,{align:"right"});
         var ty=y;y+=tw.length*6;
-        doc.setDrawColor(70,62,40);doc.setLineWidth(0.15);doc.line(L,y-3.6,R,y-3.6);y+=0.5;
+        doc.setDrawColor(LINHA[0],LINHA[1],LINHA[2]);doc.setLineWidth(0.15);doc.line(L,y-3.6,R,y-3.6);y+=0.5;
         doc.setFont("helvetica","normal");doc.setFontSize(9.5);
         f.itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-12);need(w.length*4.7+2);losango(L+2,y-1.1,0.9);doc.setFont("helvetica","normal");doc.setFontSize(9.5);cor(MUT);doc.text(w,L+7,y);y+=w.length*4.7+1.6});
         y+=5})}
@@ -789,7 +790,7 @@ self.onmessage=async(ev)=>{
   var LEGENDA="Orçamento & Proposta - Bruno Luah";
   function gerar(compartilhar){
     var d={cli:g("p_cli").value.trim(),fmt:g("p_fmt").value,loc:g("p_loc").value.trim(),dataIso:g("p_data").value,hora:g("p_hora").value,dur:g("p_dur").value.trim(),sinal:Math.min(100,Math.max(0,parseInt(g("p_sinal").value,10)||0)),validade:g("p_validade").value.trim(),pix:g("p_pix").value.trim(),tipo:g("p_tipo").value.trim(),val:valor(g("p_val").value),obs:g("p_obs").value.trim(),
-      linhas:g("p_desc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),forns:lerFornCards()};
+      linhas:g("p_desc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),forns:lerFornCards(),claro:g("p_claro").checked};
     if(!d.val||!d.linhas.length){st("Preencha o valor e ao menos um tópico da descrição.",true);return}
     d.locReal=d.loc;if(!d.loc)d.loc="Local a definir";
     d.data=d.dataIso?dataExt(d.dataIso):"Data a definir";
@@ -797,7 +798,7 @@ self.onmessage=async(ev)=>{
     carregar(function(J){
       var doc;
       try{doc=montar(J,d);doc.setProperties({title:LEGENDA,author:"Luah Produções e Eventos",subject:LEGENDA})}catch(e){st("Erro ao montar o PDF. Tente novamente.",true);return}
-      var nome="Orcamento-Bruno-Luah"+(d.dataIso?"-"+d.dataIso.split("-").reverse().join("-"):"")+".pdf";
+      var nome="Orcamento-Bruno-Luah"+(d.dataIso?"-"+d.dataIso.split("-").reverse().join("-"):"")+(d.claro?"-claro":"")+".pdf";
       if(compartilhar){
         var file=new File([doc.output("blob")],nome,{type:"application/pdf"});
         if(navigator.canShare&&navigator.canShare({files:[file]})){
