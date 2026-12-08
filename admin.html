@@ -499,7 +499,7 @@ self.onmessage=async(ev)=>{
       if(i>0){doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.2);doc.line(cxs[i][0],y-4,cxs[i][0],y+4+nl*6)}});
     y+=14+nl*6;
     orn(y);y+=12;
-    trk("O QUE ESTÁ INCLUSO",W/2,y,2.4,"c",8,GOLD);y+=9;
+    trk((d.forns&&d.forns.length)?"APRESENTAÇÃO MUSICAL":"O QUE ESTÁ INCLUSO",W/2,y,2.4,"c",8,GOLD);y+=9;
     doc.setFont("helvetica","normal");doc.setFontSize(10.5);
     var itens=d.linhas.slice();if(d.dur)itens.unshift("Duração: "+d.dur+".");
     itens.forEach(function(t){var w=doc.splitTextToSize(t,R-L-9);need(w.length*5.2+3);losango(L+1.5,y-1.2,1.1);doc.setFont("helvetica","normal");doc.setFontSize(10.5);cor(TXT);doc.text(w,L+7,y);y+=w.length*5.2+2.6});
@@ -511,7 +511,7 @@ self.onmessage=async(ev)=>{
         var tt=(f.titulo||"Estrutura e serviços")+(f.mostrar&&f.nome?" · "+f.nome:"");
         doc.setFont("times","bold");doc.setFontSize(13.5);var tw=doc.splitTextToSize(tt,R-L-42);
         need(tw.length*6+8);
-        cor(TXT);doc.text(tw,L,y);doc.setFont("times","bold");cor(GOLD2);doc.text("R$ "+brl(f.valor),R,y,{align:"right"});
+        cor(TXT);doc.text(tw,L,y);doc.setFont("times","bold");cor(GOLD2);if(f.valor>0)doc.text("R$ "+brl(f.valor),R,y,{align:"right"});
         var ty=y;y+=tw.length*6;
         doc.setDrawColor(LINHA[0],LINHA[1],LINHA[2]);doc.setLineWidth(0.15);doc.line(L,y-3.6,R,y-3.6);y+=0.5;
         doc.setFont("helvetica","normal");doc.setFontSize(9.5);
@@ -520,7 +520,7 @@ self.onmessage=async(ev)=>{
     /* investimento */
     var tot=showV+fsum,sinal=d.sinal?Math.round(tot*d.sinal)/100:0;
     y+=3;
-    if(fs.length&&tot>0){need(40);doc.setFont("helvetica","normal");doc.setFontSize(10);cor(MUT);
+    if(fs.length&&tot>0&&fsum>0){need(40);doc.setFont("helvetica","normal");doc.setFontSize(10);cor(MUT);
       doc.text("Apresentação musical",L+14,y);doc.text("R$ "+brl(showV),R-14,y,{align:"right"});y+=6.5;
       doc.text("Estrutura e serviços adicionais",L+14,y);doc.text("R$ "+brl(fsum),R-14,y,{align:"right"});y+=4}
     need(52);
