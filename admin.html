@@ -256,12 +256,12 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
         <label>Cliente (opcional)<input id="p_cli" autocomplete="off"></label>
         <div class="row">
           <label>Formato
-            <select id="p_fmt"><option>Bruno Luah &amp; Banda</option><option>Bruno Luah (Voz e Violão)</option><option>Bruno Luah &amp; Power Trio</option><option>Bruno Luah (Show Privado)</option></select>
+            <select id="p_fmt"><option>Bruno Luah &amp; Banda</option><option>Bruno Luah (Voz e Violão)</option><option>Bruno Luah &amp; Power Trio</option><option>Bruno Luah (Show Privado)</option><option>Estrutura para Eventos</option></select>
           </label>
           <label>Local<input id="p_loc" placeholder="Ex.: Costa do Sauípe" autocomplete="off"></label>
         </div>
         <div class="row">
-          <label>Data<input id="p_data" type="date"></label>
+          <label>Data (opcional)<input id="p_data" type="date"></label>
           <label>Horário (opcional)<input id="p_hora" type="time"></label>
           <label>Valor (R$)<input id="p_val" inputmode="decimal" placeholder="3.500,00" autocomplete="off"></label>
         </div>
@@ -438,6 +438,7 @@ self.onmessage=async(ev)=>{
     "Bruno Luah & Banda":["Show acústico com repertório variado, incluindo músicas contemporâneas e clássicos populares.","Apresentação adaptada ao estilo do evento, proporcionando um clima acolhedor e intimista.","Atendimento a pedidos de músicas e repertório combinado previamente com o cliente.","Experiência em hotéis e resorts como Costa do Sauípe, Iberostar e Grand Palladium Imbassaí, além de casamentos, shows privados e confraternizações."],
     "Bruno Luah (Voz e Violão)":["Apresentação intimista de voz e violão, com repertório variado de músicas contemporâneas e clássicos populares.","Apresentação adaptada ao estilo do evento, proporcionando um clima acolhedor e intimista."],
     "Bruno Luah & Power Trio":["Show com formação de power trio: Bruno Luah e mais dois músicos, com repertório variado de músicas contemporâneas e clássicos populares.","Som encorpado e dinâmico em formação enxuta, adaptado ao estilo do evento e ao espaço disponível.","Atendimento a pedidos de músicas e repertório combinado previamente com o cliente.","Experiência em hotéis e resorts como Costa do Sauípe, Iberostar e Grand Palladium Imbassaí, além de casamentos, shows privados e confraternizações."],
+    "Estrutura para Eventos":["Palco 4 x 3 metros (12 metros quadrados): plataforma elevada para apresentações ao vivo, com área adequada para voz e violão ou formação reduzida de banda.","Toldo 5 x 5 metros (25 metros quadrados): cobertura para proteção de sol e chuva leve, ideal para área de convidados, mesas ou apoio ao evento.","Toldo 6 x 6 metros (36 metros quadrados): cobertura ampla para acomodar mais convidados, buffet, bar ou área de serviço.","Transporte, montagem e desmontagem da estrutura inclusos."],
     "Bruno Luah (Show Privado)":["Show com repertório variado: MPB, pop rock, sertanejo, seresta, axé, pagode e arrocha.","Apresentação adaptada ao estilo do evento, para tornar o momento único."]
   };
   var cliques=[];
@@ -789,14 +790,14 @@ self.onmessage=async(ev)=>{
   function gerar(compartilhar){
     var d={cli:g("p_cli").value.trim(),fmt:g("p_fmt").value,loc:g("p_loc").value.trim(),dataIso:g("p_data").value,hora:g("p_hora").value,dur:g("p_dur").value.trim(),sinal:Math.min(100,Math.max(0,parseInt(g("p_sinal").value,10)||0)),validade:g("p_validade").value.trim(),pix:g("p_pix").value.trim(),tipo:g("p_tipo").value.trim(),val:valor(g("p_val").value),obs:g("p_obs").value.trim(),
       linhas:g("p_desc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),forns:lerFornCards()};
-    if(!d.dataIso||!d.val||!d.linhas.length){st("Preencha data, valor e ao menos um tópico da descrição.",true);return}
+    if(!d.val||!d.linhas.length){st("Preencha o valor e ao menos um tópico da descrição.",true);return}
     d.locReal=d.loc;if(!d.loc)d.loc="Local a definir";
-    d.data=dataExt(d.dataIso);
+    d.data=d.dataIso?dataExt(d.dataIso):"Data a definir";
     st("Gerando o PDF...");
     carregar(function(J){
       var doc;
       try{doc=montar(J,d);doc.setProperties({title:LEGENDA,author:"Luah Produções e Eventos",subject:LEGENDA})}catch(e){st("Erro ao montar o PDF. Tente novamente.",true);return}
-      var nome="Orcamento-Bruno-Luah-"+d.dataIso.split("-").reverse().join("-")+".pdf";
+      var nome="Orcamento-Bruno-Luah"+(d.dataIso?"-"+d.dataIso.split("-").reverse().join("-"):"")+".pdf";
       if(compartilhar){
         var file=new File([doc.output("blob")],nome,{type:"application/pdf"});
         if(navigator.canShare&&navigator.canShare({files:[file]})){
