@@ -263,7 +263,7 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
         <div class="row">
           <label>Data (opcional)<input id="p_data" type="date"></label>
           <label>Horário (opcional)<input id="p_hora" type="time"></label>
-          <label>Valor (R$)<input id="p_val" inputmode="decimal" placeholder="3.500,00" autocomplete="off"></label>
+          <label>Valor (R$, opcional)<input id="p_val" inputmode="decimal" placeholder="3.500,00" autocomplete="off"></label>
         </div>
         <label>Tipo de evento (opcional, aparece junto ao local)<input id="p_tipo" placeholder="Ex.: Aniversário" autocomplete="off"></label>
         <label>Descrição (uma linha por tópico)<textarea id="p_desc" style="min-height:9rem"></textarea></label>
@@ -520,13 +520,13 @@ self.onmessage=async(ev)=>{
     /* investimento */
     var tot=showV+fsum,sinal=d.sinal?Math.round(tot*d.sinal)/100:0;
     y+=3;
-    if(fs.length){need(40);doc.setFont("helvetica","normal");doc.setFontSize(10);cor(MUT);
+    if(fs.length&&tot>0){need(40);doc.setFont("helvetica","normal");doc.setFontSize(10);cor(MUT);
       doc.text("Apresentação musical",L+14,y);doc.text("R$ "+brl(showV),R-14,y,{align:"right"});y+=6.5;
       doc.text("Estrutura e serviços adicionais",L+14,y);doc.text("R$ "+brl(fsum),R-14,y,{align:"right"});y+=4}
     need(52);
     doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.3);doc.line(L,y,R,y);
     trk(fs.length?"INVESTIMENTO TOTAL":"INVESTIMENTO",W/2,y+10,2.6,"c",8,GOLD);
-    doc.setFont("times","bold");doc.setFontSize(38);cor(GOLD2);doc.text("R$ "+brl(tot),W/2,y+27,{align:"center"});
+    doc.setFont("times","bold");doc.setFontSize(tot>0?38:28);cor(GOLD2);doc.text(tot>0?"R$ "+brl(tot):"Valor a combinar",W/2,y+27,{align:"center"});
     if(sinal){doc.setFont("helvetica","normal");doc.setFontSize(9.5);cor(MUT);doc.text("Reserva da data com sinal de "+d.sinal+"%  ·  R$ "+brl(sinal),W/2,y+33,{align:"center"})}
     doc.line(L,y+37,R,y+37);y+=45;
     var cond=[];
@@ -791,8 +791,8 @@ self.onmessage=async(ev)=>{
   function gerar(compartilhar){
     var d={cli:g("p_cli").value.trim(),fmt:g("p_fmt").value,loc:g("p_loc").value.trim(),dataIso:g("p_data").value,hora:g("p_hora").value,dur:g("p_dur").value.trim(),sinal:Math.min(100,Math.max(0,parseInt(g("p_sinal").value,10)||0)),validade:g("p_validade").value.trim(),pix:g("p_pix").value.trim(),tipo:g("p_tipo").value.trim(),val:valor(g("p_val").value),obs:g("p_obs").value.trim(),
       linhas:g("p_desc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),forns:lerFornCards(),claro:g("p_claro").checked};
-    if(!d.val||!d.linhas.length){st("Preencha o valor e ao menos um tópico da descrição.",true);return}
-    d.locReal=d.loc;if(!d.loc)d.loc="Local a definir";
+    if(!d.linhas.length){st("Preencha ao menos um tópico da descrição.",true);return}
+    d.semValor=!((Number((d.val||"").split(".").join("").replace(",","."))||0)>0||(d.forns||[]).some(function(f){return f.valor>0}));d.locReal=d.loc;if(!d.loc)d.loc="Local a definir";
     d.data=d.dataIso?dataExt(d.dataIso):"Data a definir";
     st("Gerando o PDF...");
     carregar(function(J){
@@ -804,7 +804,7 @@ self.onmessage=async(ev)=>{
         if(navigator.canShare&&navigator.canShare({files:[file]})){
           navigator.share({files:[file],title:LEGENDA,text:LEGENDA}).then(function(){
             st("PDF enviado para compartilhamento. Se a legenda não aparecer, ela foi copiada: cole na conversa.");
-            if(g("p_fin").checked)enviarFin(d).then(function(m){st("Compartilhado. "+m)});
+            if(g("p_fin").checked&&!d.semValor)enviarFin(d).then(function(m){st("Compartilhado. "+m)});
           }).catch(function(e){st(e&&e.name==="AbortError"?"Compartilhamento cancelado.":"Não foi possível compartilhar aqui. Use Gerar PDF.",true)});
           try{navigator.clipboard.writeText(LEGENDA).catch(function(){})}catch(e){}
           return}
@@ -812,7 +812,7 @@ self.onmessage=async(ev)=>{
       }
       salvar(doc,nome).then(function(r){
         var msg=r==="ok"?"PDF pronto: "+nome+".":r==="cancelado"?"Download cancelado.":"Não foi possível salvar o PDF aqui.";
-        if(g("p_fin").checked&&r!=="erro"){
+        if(g("p_fin").checked&&!d.semValor&&r!=="erro"){
           st(msg+" Registrando no financeiro…");
           enviarFin(d).then(function(m){st(msg+" "+m)});
         }else st(msg,r==="erro");
