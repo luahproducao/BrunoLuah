@@ -281,6 +281,8 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
           <p id="p_forn_resumo" class="hint" style="margin:1rem 0 0"></p>
         </fieldset>
         <label>Observações (opcional)<textarea id="p_obs" style="min-height:4.5rem"></textarea></label>
+        <label style="display:flex;align-items:center;gap:.7rem;color:var(--white);font-size:1rem"><input type="checkbox" id="p_exp" checked style="width:auto;height:auto"> Incluir a experiência do Bruno (hotéis e resorts onde já tocou), para cliente novo</label>
+        <p class="hint" id="p_exp_dica" style="margin:-.6rem 0 0;min-height:0"></p>
         <label style="display:flex;align-items:center;gap:.7rem;color:var(--white);font-size:1rem"><input type="checkbox" id="p_claro" style="width:auto;height:auto"> PDF em cor clara (fundo branco, bom para imprimir)</label>
         <label style="display:flex;align-items:center;gap:.7rem;color:var(--white);font-size:1rem"><input type="checkbox" id="p_fin" checked style="width:auto;height:auto"> Registrar no financeiro como orçamento em aberto</label>
         <div class="actions">
@@ -436,17 +438,23 @@ self.onmessage=async(ev)=>{
 (function(){
   var g=function(i){return document.getElementById(i)};
   var PRE={
-    "Bruno Luah & Banda":["Show acústico com repertório variado, incluindo músicas contemporâneas e clássicos populares.","Apresentação adaptada ao estilo do evento, proporcionando um clima acolhedor e intimista.","Atendimento a pedidos de músicas e repertório combinado previamente com o cliente.","Experiência em hotéis e resorts como Costa do Sauípe, Iberostar e Grand Palladium Imbassaí, além de casamentos, shows privados e confraternizações."],
+    "Bruno Luah & Banda":["Show acústico com repertório variado, incluindo músicas contemporâneas e clássicos populares.","Apresentação adaptada ao estilo do evento, proporcionando um clima acolhedor e intimista.","Atendimento a pedidos de músicas e repertório combinado previamente com o cliente."],
     "Bruno Luah (Voz e Violão)":["Apresentação intimista de voz e violão, com repertório variado de músicas contemporâneas e clássicos populares.","Apresentação adaptada ao estilo do evento, proporcionando um clima acolhedor e intimista."],
-    "Bruno Luah & Power Trio":["Show com formação de power trio: Bruno Luah e mais dois músicos, com repertório variado de músicas contemporâneas e clássicos populares.","Som encorpado e dinâmico em formação enxuta, adaptado ao estilo do evento e ao espaço disponível.","Atendimento a pedidos de músicas e repertório combinado previamente com o cliente.","Experiência em hotéis e resorts como Costa do Sauípe, Iberostar e Grand Palladium Imbassaí, além de casamentos, shows privados e confraternizações."],
+    "Bruno Luah & Power Trio":["Show com formação de power trio: Bruno Luah e mais dois músicos, com repertório variado de músicas contemporâneas e clássicos populares.","Som encorpado e dinâmico em formação enxuta, adaptado ao estilo do evento e ao espaço disponível.","Atendimento a pedidos de músicas e repertório combinado previamente com o cliente."],
     "Estrutura para Eventos":["Palco 4 x 3 metros (12 metros quadrados): plataforma elevada para apresentações ao vivo, com área adequada para voz e violão ou formação reduzida de banda.","Toldo 5 x 5 metros (25 metros quadrados): cobertura para proteção de sol e chuva leve, ideal para área de convidados, mesas ou apoio ao evento.","Toldo 6 x 6 metros (36 metros quadrados): cobertura ampla para acomodar mais convidados, buffet, bar ou área de serviço.","Transporte, montagem e desmontagem da estrutura inclusos."],
     "Bruno Luah (Show Privado)":["Show com repertório variado: MPB, pop rock, sertanejo, seresta, axé, pagode e arrocha.","Apresentação adaptada ao estilo do evento, para tornar o momento único."]
   };
   var cliques=[];
+  var EXP="Experiência em hotéis e resorts como Costa do Sauípe, Iberostar e Grand Palladium Imbassaí, além de casamentos, shows privados e confraternizações.";
+  /* clientes que já receberam orçamento neste aparelho: para eles a experiência não se repete */
+  function normCli(s){return String(s||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ")}
+  function cliVistos(){try{return JSON.parse(localStorage.getItem("luah_clientes_orc")||"[]")}catch(e){return[]}}
+  function marcaExp(){var c=normCli(g("p_cli").value),ja=!!c&&cliVistos().indexOf(c)>=0;g("p_exp").checked=!ja;g("p_exp_dica").textContent=ja?"Este cliente já recebeu orçamento antes: a experiência foi desmarcada.":""}
   function preencher(){g("p_desc").value=PRE[g("p_fmt").value].join("\n")}
   function abrir(){if(!g("p_desc").value)preencher()}
   window.abrirAdm=abrir;
   g("p_fmt").addEventListener("change",preencher);
+  g("p_cli").addEventListener("change",marcaExp);g("p_cli").addEventListener("blur",marcaExp);
   g("p_fechar").addEventListener("click",function(){window.sairAdm&&window.sairAdm()});
   function st(t,erro){var e=g("p_status");e.style.color=erro?"#ff8a80":"";e.textContent=t}
 
@@ -629,7 +637,7 @@ self.onmessage=async(ev)=>{
     ["p_cli","p_loc","p_data","p_hora","p_val","p_tipo","p_obs"].forEach(function(i){g(i).value=""});
     if(r.fmt)g("p_fmt").value=r.fmt;
     preencher();
-    if(r.cli)g("p_cli").value=r.cli;
+    if(r.cli){g("p_cli").value=r.cli;marcaExp()}
     if(r.loc)g("p_loc").value=r.loc;
     if(r.data)g("p_data").value=r.data;
     if(r.hora)g("p_hora").value=r.hora;
@@ -802,12 +810,14 @@ self.onmessage=async(ev)=>{
   function gerar(compartilhar){
     var d={cli:g("p_cli").value.trim(),fmt:g("p_fmt").value,loc:g("p_loc").value.trim(),dataIso:g("p_data").value,hora:g("p_hora").value,dur:g("p_dur").value.trim(),sinal:Math.min(100,Math.max(0,parseInt(g("p_sinal").value,10)||0)),validade:g("p_validade").value.trim(),pix:g("p_pix").value.trim(),tipo:g("p_tipo").value.trim(),val:valor(g("p_val").value),obs:g("p_obs").value.trim(),
       linhas:g("p_desc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),forns:lerFornCards(),claro:g("p_claro").checked};
+    if(g("p_exp").checked&&d.fmt!=="Estrutura para Eventos"&&d.linhas.indexOf(EXP)<0)d.linhas.push(EXP);
     if(!d.linhas.length){st("Preencha ao menos um tópico da descrição.",true);return}
     d.semValor=!((Number((d.val||"").split(".").join("").replace(",","."))||0)>0||(d.forns||[]).some(function(f){return f.valor>0}));d.locReal=d.loc;if(!d.loc)d.loc="Local a definir";
     d.data=d.dataIso?dataExt(d.dataIso):"Data a definir";
     st("Gerando o PDF...");
     carregar(function(J){
       var doc;
+      try{if(d.cli){var vs=cliVistos(),nc=normCli(d.cli);if(vs.indexOf(nc)<0){vs.push(nc);try{localStorage.setItem("luah_clientes_orc",JSON.stringify(vs.slice(-500)))}catch(e){}}}}catch(e){}
       try{doc=montar(J,d);doc.setProperties({title:LEGENDA,author:"Luah Produção",subject:LEGENDA})}catch(e){st("Erro ao montar o PDF. Tente novamente.",true);return}
       var nome="Orcamento-Bruno-Luah"+(d.dataIso?"-"+d.dataIso.split("-").reverse().join("-"):"")+(d.claro?"-claro":"")+".pdf";
       if(compartilhar){
