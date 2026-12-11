@@ -223,6 +223,7 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
 .tseg span{color:var(--gold2);font:400 .85rem 'SFMono-Regular',Menlo,Consolas,monospace;padding-top:.85rem}
 .tseg textarea{min-height:0;resize:none;overflow:hidden;font-size:1rem;line-height:1.45;border-bottom-color:transparent}
 .tseg textarea:focus{border-bottom-color:var(--gold2)}
+#interno input:disabled{opacity:.35}.opc{display:flex;align-items:center;gap:.5rem;font-size:.85rem;margin-top:.5rem;cursor:pointer}.opc input{width:auto!important;height:auto!important;margin:0}
 </style>
 </head>
 <body>
@@ -269,8 +270,8 @@ header.top{background:rgba(6,6,5,.92);-webkit-backdrop-filter:blur(10px);backdro
         <label>Descrição (uma linha por tópico)<textarea id="p_desc" style="min-height:9rem"></textarea></label>
         <div class="row2" style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
           <label>Duração do show (opcional)<input id="p_dur" placeholder="Ex.: 2 horas de show" autocomplete="off"></label>
-          <label>Sinal de reserva (%)<input id="p_sinal" inputmode="numeric" value="50" autocomplete="off"></label>
-          <label>Validade da proposta<input id="p_validade" value="7 dias" autocomplete="off"></label>
+          <label>Sinal de reserva (%)<input id="p_sinal" inputmode="numeric" value="50" autocomplete="off"><span class="opc"><input type="checkbox" id="p_usa_sinal" checked> Mostrar sinal e reserva da data</span></label>
+          <label>Validade da proposta<input id="p_validade" value="7 dias" autocomplete="off"><span class="opc"><input type="checkbox" id="p_usa_validade" checked> Mostrar validade</span></label>
           <label>Chave PIX (opcional)<input id="p_pix" placeholder="CNPJ, e-mail ou telefone" autocomplete="off"></label>
         </div>
         <fieldset style="border:1px solid rgba(201,162,74,.35);padding:1.1rem;margin:0">
@@ -454,6 +455,7 @@ self.onmessage=async(ev)=>{
   function abrir(){if(!g("p_desc").value)preencher()}
   window.abrirAdm=abrir;
   g("p_fmt").addEventListener("change",preencher);
+  [["p_usa_sinal","p_sinal"],["p_usa_validade","p_validade"]].forEach(function(x){var f=function(){g(x[1]).disabled=!g(x[0]).checked};g(x[0]).addEventListener("change",f);f()});
   g("p_cli").addEventListener("change",marcaExp);g("p_cli").addEventListener("blur",marcaExp);
   g("p_fechar").addEventListener("click",function(){window.sairAdm&&window.sairAdm()});
   function st(t,erro){var e=g("p_status");e.style.color=erro?"#ff8a80":"";e.textContent=t}
@@ -552,13 +554,13 @@ self.onmessage=async(ev)=>{
     var cond=[];
     if(sinal)cond.push("Sinal de "+d.sinal+"% (R$ "+brl(sinal)+") para reservar a data e saldo de R$ "+brl(tot-sinal)+" até o dia do evento.");
     if(d.pix)cond.push("Chave PIX: "+d.pix);
-    cond.push("Proposta válida por "+(d.validade||"7 dias")+". A data só fica reservada após a confirmação do sinal.");
+    var cv=[];if(!d.semValidade)cv.push("Proposta válida por "+(d.validade||"7 dias")+".");if(sinal)cv.push("A data só fica reservada após a confirmação do sinal.");if(cv.length)cond.push(cv.join(" "));
     if(d.obs)cond.push("Obs.: "+d.obs);
     cond.forEach(function(t){var w=doc.splitTextToSize(t,R-L-10);need(w.length*4.3+2);doc.setFont("helvetica","normal");doc.setFontSize(8.8);cor(MUT);doc.text(w,W/2,y,{align:"center"});y+=w.length*4.3+2});
     var np=doc.getNumberOfPages();
     for(var pg=1;pg<=np;pg++){doc.setPage(pg);
       doc.setFillColor(BG[0],BG[1],BG[2]);doc.rect(12,266,W-24,H-12-266-2,"F");
-      if(pg===np){doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.2);doc.line(W/2-30,268,W/2+30,268);doc.setFont("times","italic");doc.setFontSize(12);cor(TXT);doc.text("Para reservar a data, responda esta mensagem.",W/2,275,{align:"center"})}
+      if(pg===np){doc.setDrawColor(GOLD[0],GOLD[1],GOLD[2]);doc.setLineWidth(0.2);doc.line(W/2-30,268,W/2+30,268);doc.setFont("times","italic");doc.setFontSize(12);cor(TXT);doc.text(sinal?"Para reservar a data, responda esta mensagem.":"Ficamos à disposição. É só responder esta mensagem.",W/2,275,{align:"center"})}
       trk("LUAH PRODUÇÃO  ·  71 99403-5546  ·  LUAHPRODUCAO@GMAIL.COM",W/2,282,0.6,"c",7,GOLD,"helvetica","normal");
       trk("CNPJ 50.918.489/0001-53"+(np>1?"   ·   "+pg+"/"+np:""),W/2,286.2,0.6,"c",6.5,MUT,"helvetica","normal")}
     return doc;
@@ -810,6 +812,8 @@ self.onmessage=async(ev)=>{
   function gerar(compartilhar){
     var d={cli:g("p_cli").value.trim(),fmt:g("p_fmt").value,loc:g("p_loc").value.trim(),dataIso:g("p_data").value,hora:g("p_hora").value,dur:g("p_dur").value.trim(),sinal:Math.min(100,Math.max(0,parseInt(g("p_sinal").value,10)||0)),validade:g("p_validade").value.trim(),pix:g("p_pix").value.trim(),tipo:g("p_tipo").value.trim(),val:valor(g("p_val").value),obs:g("p_obs").value.trim(),
       linhas:g("p_desc").value.split("\n").map(function(s){return s.trim()}).filter(Boolean),forns:lerFornCards(),claro:g("p_claro").checked};
+    if(!g("p_usa_sinal").checked)d.sinal=0;
+    d.semValidade=!g("p_usa_validade").checked;
     if(g("p_exp").checked&&d.fmt!=="Estrutura para Eventos"&&d.linhas.indexOf(EXP)<0)d.linhas.push(EXP);
     if(!d.linhas.length){st("Preencha ao menos um tópico da descrição.",true);return}
     d.semValor=!((Number((d.val||"").split(".").join("").replace(",","."))||0)>0||(d.forns||[]).some(function(f){return f.valor>0}));d.locReal=d.loc;if(!d.loc)d.loc="Local a definir";
