@@ -16,6 +16,8 @@
 .npsl{display:flex;justify-content:space-between;color:var(--mut);font-size:.78rem}
 .stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.25rem}
 .stars input{position:absolute;opacity:0}.stars label{font-size:2rem;color:var(--ln);cursor:pointer;line-height:1}
+.stars input:focus-visible+label{outline:2px solid var(--g);border-radius:4px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:400px){.nps{grid-template-columns:repeat(6,1fr)}}
 .stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--g)}
 .opts{display:grid;gap:.5rem}.opts label{display:flex;gap:.6rem;align-items:center;cursor:pointer}
 .opts input{accent-color:var(--g);width:1.1rem;height:1.1rem}

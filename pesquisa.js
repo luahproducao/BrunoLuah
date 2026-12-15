@@ -34,18 +34,20 @@ function render(){
  qs.forEach(function(q,i){
   var n=(i+1)+'. ', h;
   if(q.k==='nps'){h='<fieldset class="q"><legend>'+n+q.t+'</legend><div class="nps">';for(var v=0;v<=10;v++)h+='<label><input type="radio" name="nota" value="'+v+'" required><span>'+v+'</span></label>';h+='</div><div class="npsl"><span>Nada provável</span><span>Muito provável</span></div></fieldset>';}
-  else if(q.k==='stars'){h='<fieldset class="q"><legend>'+n+q.t+'</legend><div class="stars">';for(var s=5;s>=1;s--)h+='<input type="radio" id="s'+s+'" name="atendimento" value="'+s+'" required><label for="s'+s+'" title="'+s+'">★</label>';h+='</div></fieldset>';}
+  else if(q.k==='stars'){h='<fieldset class="q"><legend>'+n+q.t+'</legend><div class="stars">';for(var s=5;s>=1;s--)h+='<input type="radio" id="s'+s+'" name="atendimento" value="'+s+'" required aria-label="'+s+(s>1?' estrelas':' estrela')+'"><label for="s'+s+'" title="'+s+'" aria-hidden="true">★</label>';h+='</div></fieldset>';}
   else if(q.k==='opt'){h='<fieldset class="q"><legend>'+n+q.t+'</legend><div class="opts">';q.o.forEach(function(o){h+='<label><input type="radio" name="'+q.id+'" value="'+o+'" required> '+o+'</label>';});h+='</div></fieldset>';}
   else h='<label class="q">'+n+q.t+(q.opc?' <small>(opcional)</small>':'')+'<textarea name="'+q.id+'" rows="3" maxlength="600"'+(q.opc?'':' required')+'></textarea></label>';
   f.appendChild(el(h));
  });
+ f.appendChild(el('<div class="hp" aria-hidden="true"><label>Não preencha<input name="site_url" tabindex="-1" autocomplete="off"></label></div>'));
  f.appendChild(el('<button class="enviar" type="submit">Enviar respostas</button>'));
  if(!tipo) f.querySelectorAll('input[name=tipo]').forEach(function(r){r.addEventListener('change',function(){tipo=r.value;render();});});
 }
 f.addEventListener('submit',function(e){
  e.preventDefault();
  if(!f.reportValidity()) return;
- var d=new FormData(f), o={site:window.LUAH_SITE, tipo:tipo||d.get('tipo')||'show', nome:nome||d.get('nome')||''};
+ var d=new FormData(f); if(d.get('site_url')){document.getElementById('box').innerHTML='<h2>Obrigado!</h2>';return;}
+ var o={site:window.LUAH_SITE, tipo:tipo||d.get('tipo')||'show', nome:nome||d.get('nome')||''};
  ['nota','destaque','extra','atendimento','melhorar','autoriza'].forEach(function(k){o[k]=d.get(k)||'';});
  var b=f.querySelector('.enviar'); b.disabled=true; b.textContent='Enviando…';
  function done(){document.getElementById('box').innerHTML='<h2>Muito obrigado'+(o.nome?', '+esc(o.nome.split(' ')[0]):'')+'!</h2><p>Sua opinião ajuda a gente a fazer cada evento ainda melhor.</p><a class="enviar" href="'+window.LUAH_HOME+'">Voltar ao site</a>';window.scrollTo(0,0);}
