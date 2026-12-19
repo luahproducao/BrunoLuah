@@ -37,15 +37,15 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 header img{height:2.1rem;width:auto;display:block}
 header .site{font-size:.82rem;letter-spacing:.08em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
 .kicker{font:500 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 .4rem}
-.topo{padding:1.4rem 0 1rem}
+.topo{padding-top:1.4rem;padding-bottom:1rem}
 h1{font-size:clamp(2.4rem,8vw,3.6rem)}
 .lead{margin:.6rem 0 0;color:var(--ivory)}
 .main{display:grid;gap:1.4rem;padding-bottom:1rem}
-.player{position:relative;width:min(100%,calc(68svh*9/16));aspect-ratio:9/16;margin:0 auto;background:#000;border:1px solid var(--line)}
+.player{position:relative;width:min(100%,calc(62svh*9/16));aspect-ratio:9/16;margin:0 auto;background:#000;border:1px solid var(--line)}
 .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .play{position:absolute;inset:0;margin:auto;width:4.6rem;height:4.6rem;border-radius:50%;border:1px solid var(--gold2);background:rgba(16,14,11,.6);color:var(--ivory);font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:.3rem}
 .play[hidden]{display:none}
-.som{position:absolute;left:0;right:0;bottom:.8rem;text-align:center;font-size:.8rem;letter-spacing:.06em;color:var(--ivory);text-shadow:0 1px 4px #000;pointer-events:none}
+.som{position:absolute;left:0;right:0;top:.8rem;text-align:center;font-size:.8rem;letter-spacing:.06em;color:var(--ivory);text-shadow:0 1px 4px #000;pointer-events:none}
 .thumbs{display:flex;gap:.6rem;justify-content:center;list-style:none;margin:.8rem 0 0;padding:0}
 .thumbs button{display:block;width:4.2rem;padding:0;border:1px solid var(--line);background:none;cursor:pointer;opacity:.6}
 .thumbs button[aria-current="true"]{border-color:var(--gold2);opacity:1}
@@ -75,7 +75,7 @@ footer p{margin:.3rem 0}
 @media(min-width:800px){
  body{padding-bottom:0}
  .barra{display:none}
- .topo{padding:2.4rem 0 1.4rem}
+ .topo{padding-top:2.4rem;padding-bottom:1.4rem}
  .main{grid-template-columns:minmax(0,22rem) 1fr;gap:3rem;align-items:start;padding-bottom:3rem}
  .player{width:100%;margin:0}
  .outras{padding:3rem 0}
@@ -94,12 +94,12 @@ footer p{margin:.3rem 0}
   <div class="wrap main">
     <div>
       <div class="player">
-        <video id="vid" playsinline preload="none" poster="../midia/poster-trio.jpg" aria-label="Vídeo de show: Power Trio"></video>
+        <video id="vid" playsinline preload="none" poster="../midia/poster-trio2.jpg" aria-label="Vídeo de show: Power Trio"></video>
         <button id="play" class="play" type="button" aria-label="Assistir com som"><span aria-hidden="true">▶</span></button>
         <p class="som" id="som">Toque para assistir com som</p>
       </div>
-      <ul class="thumbs" id="thumbs"><li><button type="button" data-i="0" aria-label="Vídeo 1: Confraternização empresarial" aria-current="true"><img src="../midia/poster-trio.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="1" aria-label="Vídeo 2: Confraternização em salão" aria-current="false"><img src="../midia/poster-trio2.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="2" aria-label="Vídeo 3: Festa ao ar livre" aria-current="false"><img src="../midia/poster9.jpg" alt="" loading="lazy"></button></li></ul>
-      <p class="legenda" id="leg">Confraternização empresarial</p>
+      <ul class="thumbs" id="thumbs"><li><button type="button" data-i="0" aria-label="Vídeo 1: Confraternização em salão" aria-current="true"><img src="../midia/poster-trio2.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="1" aria-label="Vídeo 2: Confraternização empresarial" aria-current="false"><img src="../midia/poster-trio.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="2" aria-label="Vídeo 3: Festa ao ar livre" aria-current="false"><img src="../midia/poster9.jpg" alt="" loading="lazy"></button></li></ul>
+      <p class="legenda" id="leg">Confraternização em salão</p>
     </div>
     <div class="info">
       <p class="pra"><strong>Ideal para:</strong> confraternizações de empresa, festas privadas, aniversários e eventos em bares, restaurantes e condomínios.</p>
@@ -124,7 +124,7 @@ footer p{margin:.3rem 0}
 <div class="barra"><a class="btn solid" href="https://wa.me/5571994035546?text=Ol%C3%A1%21%20Vi%20o%20Power%20Trio%20do%20Bruno%20Luah%20no%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20evento." target="_blank" rel="noopener">Pedir orçamento do Power Trio</a></div>
 <script>
 (function(){
-  var C=[{"u": "../midia/trio-confraternizacao.mp4", "p": "../midia/poster-trio.jpg", "d": "Confraternização empresarial"}, {"u": "../midia/trio-empresarial.mp4", "p": "../midia/poster-trio2.jpg", "d": "Confraternização em salão"}, {"u": "../video9.mp4", "p": "../midia/poster9.jpg", "d": "Festa ao ar livre"}];
+  var C=[{"u": "../midia/trio-empresarial.mp4", "p": "../midia/poster-trio2.jpg", "d": "Confraternização em salão"}, {"u": "../midia/trio-confraternizacao.mp4", "p": "../midia/poster-trio.jpg", "d": "Confraternização empresarial"}, {"u": "../video9.mp4", "p": "../midia/poster9.jpg", "d": "Festa ao ar livre"}];
   var v=document.getElementById("vid"),pb=document.getElementById("play"),som=document.getElementById("som"),leg=document.getElementById("leg"),i=0;
   function marca(){[].forEach.call(document.querySelectorAll("#thumbs button"),function(b){b.setAttribute("aria-current",+b.dataset.i===i?"true":"false")});leg.textContent=C[i].d}
   function toca(){if(!v.getAttribute("src"))v.src=C[i].u;v.muted=false;var p=v.play();pb.hidden=true;som.hidden=true;if(p&&p.catch)p.catch(function(){pb.hidden=false})}

@@ -37,15 +37,15 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 header img{height:2.1rem;width:auto;display:block}
 header .site{font-size:.82rem;letter-spacing:.08em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
 .kicker{font:500 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 .4rem}
-.topo{padding:1.4rem 0 1rem}
+.topo{padding-top:1.4rem;padding-bottom:1rem}
 h1{font-size:clamp(2.4rem,8vw,3.6rem)}
 .lead{margin:.6rem 0 0;color:var(--ivory)}
 .main{display:grid;gap:1.4rem;padding-bottom:1rem}
-.player{position:relative;width:min(100%,calc(68svh*9/16));aspect-ratio:9/16;margin:0 auto;background:#000;border:1px solid var(--line)}
+.player{position:relative;width:min(100%,calc(62svh*9/16));aspect-ratio:9/16;margin:0 auto;background:#000;border:1px solid var(--line)}
 .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .play{position:absolute;inset:0;margin:auto;width:4.6rem;height:4.6rem;border-radius:50%;border:1px solid var(--gold2);background:rgba(16,14,11,.6);color:var(--ivory);font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:.3rem}
 .play[hidden]{display:none}
-.som{position:absolute;left:0;right:0;bottom:.8rem;text-align:center;font-size:.8rem;letter-spacing:.06em;color:var(--ivory);text-shadow:0 1px 4px #000;pointer-events:none}
+.som{position:absolute;left:0;right:0;top:.8rem;text-align:center;font-size:.8rem;letter-spacing:.06em;color:var(--ivory);text-shadow:0 1px 4px #000;pointer-events:none}
 .thumbs{display:flex;gap:.6rem;justify-content:center;list-style:none;margin:.8rem 0 0;padding:0}
 .thumbs button{display:block;width:4.2rem;padding:0;border:1px solid var(--line);background:none;cursor:pointer;opacity:.6}
 .thumbs button[aria-current="true"]{border-color:var(--gold2);opacity:1}
@@ -75,7 +75,7 @@ footer p{margin:.3rem 0}
 @media(min-width:800px){
  body{padding-bottom:0}
  .barra{display:none}
- .topo{padding:2.4rem 0 1.4rem}
+ .topo{padding-top:2.4rem;padding-bottom:1.4rem}
  .main{grid-template-columns:minmax(0,22rem) 1fr;gap:3rem;align-items:start;padding-bottom:3rem}
  .player{width:100%;margin:0}
  .outras{padding:3rem 0}
