@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e0b">
+<title>Voz e Violão | Bruno Luah</title>
+<meta name="description" content="Voz e Violão com Bruno Luah: música ao vivo intimista para jantares, casamentos e hotéis na Bahia. Veja o vídeo e peça um orçamento.">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27&gt;&lt;text y=%27.9em%27 font-size=%2790%27&gt;🌙&lt;/text&gt;&lt;/svg&gt;">
+<link rel="canonical" href="https://luahproducao.github.io/BrunoLuah/vozeviolao/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Bruno Luah">
+<meta property="og:title" content="Voz e Violão | Bruno Luah">
+<meta property="og:description" content="Formação intimista, de som baixo e presença próxima do público.">
+<meta property="og:url" content="https://luahproducao.github.io/BrunoLuah/vozeviolao/">
+<meta property="og:image" content="https://luahproducao.github.io/BrunoLuah/midia/og-vozeviolao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://luahproducao.github.io/BrunoLuah/midia/og-vozeviolao.jpg">
+<link rel="preload" href="../fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(../fonts/jost-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(../fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+:root{--bg:#100e0b;--bg2:#17140f;--line:#2b261e;--ivory:#f2ebdd;--muted:#b3aa99;--gold:#b8975a;--gold2:#cfb37c;--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ivory);font:300 1.05rem/1.7 var(--sans);overflow-x:hidden;padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;line-height:1.1}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+header{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem}
+header img{height:2.1rem;width:auto;display:block}
+header .site{font-size:.82rem;letter-spacing:.08em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.kicker{font:500 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 .4rem}
+.topo{padding:1.4rem 0 1rem}
+h1{font-size:clamp(2.4rem,8vw,3.6rem)}
+.lead{margin:.6rem 0 0;color:var(--ivory)}
+.main{display:grid;gap:1.4rem;padding-bottom:1rem}
+.player{position:relative;width:min(100%,calc(68svh*9/16));aspect-ratio:9/16;margin:0 auto;background:#000;border:1px solid var(--line)}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.play{position:absolute;inset:0;margin:auto;width:4.6rem;height:4.6rem;border-radius:50%;border:1px solid var(--gold2);background:rgba(16,14,11,.6);color:var(--ivory);font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:.3rem}
+.play[hidden]{display:none}
+.som{position:absolute;left:0;right:0;bottom:.8rem;text-align:center;font-size:.8rem;letter-spacing:.06em;color:var(--ivory);text-shadow:0 1px 4px #000;pointer-events:none}
+.thumbs{display:flex;gap:.6rem;justify-content:center;list-style:none;margin:.8rem 0 0;padding:0}
+.thumbs button{display:block;width:4.2rem;padding:0;border:1px solid var(--line);background:none;cursor:pointer;opacity:.6}
+.thumbs button[aria-current="true"]{border-color:var(--gold2);opacity:1}
+.thumbs img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.legenda{text-align:center;color:var(--muted);font-size:.88rem;margin:.4rem 0 0}
+.info p{margin:0 0 1rem}
+.pra strong{color:var(--gold2);font-weight:500}
+.btn{display:inline-block;padding:.95rem 1.6rem;border:1px solid rgba(207,179,124,.55);font:500 .9rem var(--sans);letter-spacing:.08em;text-decoration:none;text-align:center}
+.btn.solid{background:var(--gold);border-color:var(--gold);color:#17130c}
+.btn.solid:hover{background:var(--gold2)}
+ul.ok{list-style:none;margin:0 0 1.2rem;padding:0;border-top:1px solid var(--line)}
+ul.ok li{padding:.55rem 0 .55rem 1.4rem;border-bottom:1px solid var(--line);position:relative;font-size:.97rem}
+ul.ok li::before{content:"";position:absolute;left:.15rem;top:1.15rem;width:.45rem;height:.45rem;background:var(--gold);transform:rotate(45deg)}
+.outras{background:var(--bg2);border-top:1px solid var(--line);padding:2rem 0}
+.outras h2{font-size:1.9rem;margin-bottom:1rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cards a{text-decoration:none;display:block;border:1px solid var(--line);background:var(--bg)}
+.cards img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cards span{display:block;padding:.6rem .8rem;font-family:var(--serif);font-size:1.35rem;line-height:1.2}
+.cards small{display:block;font:300 .8rem var(--sans);color:var(--gold2);letter-spacing:.06em}
+.completo{margin:1.4rem 0 0;text-align:center}
+.completo a{color:var(--gold2)}
+footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer p{margin:.3rem 0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(16,14,11,.96);border-top:1px solid var(--line);padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px))}
+.barra .btn{display:block;max-width:30rem;margin:0 auto}
+@media(min-width:800px){
+ body{padding-bottom:0}
+ .barra{display:none}
+ .topo{padding:2.4rem 0 1.4rem}
+ .main{grid-template-columns:minmax(0,22rem) 1fr;gap:3rem;align-items:start;padding-bottom:3rem}
+ .player{width:100%;margin:0}
+ .outras{padding:3rem 0}
+ .cards{grid-template-columns:repeat(2,minmax(0,16rem))}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../" aria-label="Site do Bruno Luah"><img src="../midia/logo-neon.png" alt="Bruno Luah" width="600" height="164"></a><a class="site" href="../">Site completo</a></div></header>
+<main>
+  <div class="wrap topo">
+    <p class="kicker">Formação</p>
+    <h1>Voz e Violão</h1>
+    <p class="lead">Formação intimista, de som baixo e presença próxima do público.</p>
+  </div>
+  <div class="wrap main">
+    <div>
+      <div class="player">
+        <video id="vid" playsinline preload="none" poster="../midia/poster6.jpg" aria-label="Vídeo de show: Voz e Violão"></video>
+        <button id="play" class="play" type="button" aria-label="Assistir com som"><span aria-hidden="true">▶</span></button>
+        <p class="som" id="som">Toque para assistir com som</p>
+      </div>
+      <ul class="thumbs" id="thumbs"><li><button type="button" data-i="0" aria-label="Vídeo 1: À beira-mar" aria-current="true"><img src="../midia/poster6.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="1" aria-label="Vídeo 2: Ao ar livre, entre árvores" aria-current="false"><img src="../midia/poster5.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="2" aria-label="Vídeo 3: Na praia, ao fim da tarde" aria-current="false"><img src="../midia/poster7.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="3" aria-label="Vídeo 4: Show ao ar livre" aria-current="false"><img src="../midia/poster8.jpg" alt="" loading="lazy"></button></li></ul>
+      <p class="legenda" id="leg">À beira-mar</p>
+    </div>
+    <div class="info">
+      <p class="pra"><strong>Ideal para:</strong> jantares, recepções, cerimônias de casamento, pôr do sol em hotéis e eventos menores.</p>
+      <ul class="ok">
+        <li>Repertório ajustado ao público: MPB, pop rock, sertanejo, axé, pagode e arrocha.</li>
+        <li>Já tocou no Costa do Sauípe, no Iberostar e no Grand Palladium Imbassaí.</li>
+        <li>Proposta por escrito, com contrato e nota fiscal.</li>
+        <li>Som, palco e iluminação podem ser cotados à parte.</li>
+      </ul>
+      <a class="btn solid" href="https://wa.me/5571994035546?text=Ol%C3%A1%21%20Vi%20o%20Voz%20e%20Viol%C3%A3o%20do%20Bruno%20Luah%20no%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20evento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+    </div>
+  </div>
+  <section class="outras">
+    <div class="wrap">
+      <h2>Outras formações</h2>
+      <div class="cards"><a href="../powertrio/"><img src="../midia/poster-trio2.jpg" alt="" loading="lazy"><span>Power Trio<small>Ver vídeo</small></span></a><a href="../banda/"><img src="../midia/banda-palco.jpg" alt="" loading="lazy"><span>Banda Completa<small>Ver vídeo</small></span></a></div>
+      <p class="completo"><a href="../">Conhecer o site completo do Bruno Luah</a></p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><p><strong>Luah Produção</strong></p><p>WhatsApp <a href="https://wa.me/5571994035546">(71) 99403-5546</a> · <a href="mailto:luahproducao@gmail.com">luahproducao@gmail.com</a></p></div></footer>
+<div class="barra"><a class="btn solid" href="https://wa.me/5571994035546?text=Ol%C3%A1%21%20Vi%20o%20Voz%20e%20Viol%C3%A3o%20do%20Bruno%20Luah%20no%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20evento." target="_blank" rel="noopener">Pedir orçamento do Voz e Violão</a></div>
+<script>
+(function(){
+  var C=[{"u": "../video6.mp4", "p": "../midia/poster6.jpg", "d": "À beira-mar"}, {"u": "../video5.mp4", "p": "../midia/poster5.jpg", "d": "Ao ar livre, entre árvores"}, {"u": "../video7.mp4", "p": "../midia/poster7.jpg", "d": "Na praia, ao fim da tarde"}, {"u": "../video8.mp4", "p": "../midia/poster8.jpg", "d": "Show ao ar livre"}];
+  var v=document.getElementById("vid"),pb=document.getElementById("play"),som=document.getElementById("som"),leg=document.getElementById("leg"),i=0;
+  function marca(){[].forEach.call(document.querySelectorAll("#thumbs button"),function(b){b.setAttribute("aria-current",+b.dataset.i===i?"true":"false")});leg.textContent=C[i].d}
+  function toca(){if(!v.getAttribute("src"))v.src=C[i].u;v.muted=false;var p=v.play();pb.hidden=true;som.hidden=true;if(p&&p.catch)p.catch(function(){pb.hidden=false})}
+  pb.addEventListener("click",toca);
+  v.addEventListener("click",function(){if(v.paused)toca();else v.pause()});
+  v.addEventListener("pause",function(){pb.hidden=false});
+  v.addEventListener("play",function(){pb.hidden=true;som.hidden=true});
+  v.addEventListener("ended",function(){if(i<C.length-1){i++;v.poster=C[i].p;v.src=C[i].u;marca();toca()}});
+  [].forEach.call(document.querySelectorAll("#thumbs button"),function(b){b.addEventListener("click",function(){i=+b.dataset.i;v.poster=C[i].p;v.src=C[i].u;marca();toca()})});
+})();
+</script>
+</body>
+</html>
