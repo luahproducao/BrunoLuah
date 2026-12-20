@@ -20,6 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://luahproducao.github.io/BrunoLuah/midia/og-powertrio.jpg">
+<link rel="preconnect" href="https://drive.google.com">
 <link rel="preload" href="../fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(../fonts/jost-latin-300-normal.woff2) format("woff2")}
@@ -72,6 +73,12 @@ footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.9rem;borde
 footer p{margin:.3rem 0}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(16,14,11,.96);border-top:1px solid var(--line);padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px))}
 .barra .btn{display:block;max-width:30rem;margin:0 auto}
+.vids{display:grid;grid-auto-flow:column;grid-auto-columns:min(100%,calc(62svh*9/16));gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:.6rem}
+.dv{margin:0;scroll-snap-align:center}
+.dv .fr{position:relative;aspect-ratio:9/16;background:#000;border:1px solid var(--line)}
+.dv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dv figcaption{color:var(--muted);font-size:.88rem;margin-top:.4rem;text-align:center}
+@media(min-width:800px){.vids{grid-auto-columns:100%}}
 @media(min-width:800px){
  body{padding-bottom:0}
  .barra{display:none}
@@ -93,13 +100,13 @@ footer p{margin:.3rem 0}
   </div>
   <div class="wrap main">
     <div>
-      <div class="player">
-        <video id="vid" playsinline preload="none" poster="../midia/poster-trio2.jpg" aria-label="Vídeo de show: Power Trio"></video>
-        <button id="play" class="play" type="button" aria-label="Assistir com som"><span aria-hidden="true">▶</span></button>
-        <p class="som" id="som">Toque para assistir com som</p>
+      <div class="vids" id="vids">
+        <figure class="dv"><div class="fr"><iframe src="https://drive.google.com/file/d/1FWcRaF-pYuV_sGB-D5oW1ejwS6Mbj0FS/preview" allow="autoplay; fullscreen" allowfullscreen loading="eager" title="Power Trio: O trio no palco, de corpo inteiro"></iframe></div><figcaption>O trio no palco, de corpo inteiro</figcaption></figure>
+        <figure class="dv"><div class="fr"><iframe src="https://drive.google.com/file/d/1Pwe4HuyXlS8apLcnOuIfpenfEcF-k7N6/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Power Trio: Bruno de perto, cantando"></iframe></div><figcaption>Bruno de perto, cantando</figcaption></figure>
+        <figure class="dv"><div class="fr"><iframe src="https://drive.google.com/file/d/1xUIToOO1uxIHzXKucUFI77zdC_KkD1m2/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Power Trio: O trio tocando para os convidados"></iframe></div><figcaption>O trio tocando para os convidados</figcaption></figure>
+        <figure class="dv"><div class="fr"><iframe src="https://drive.google.com/file/d/1CaASnlAU428GPZRXfwuE8g_RxpyRUnsT/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Power Trio: O clima da festa, com o trio ao fundo"></iframe></div><figcaption>O clima da festa, com o trio ao fundo</figcaption></figure>
       </div>
-      <ul class="thumbs" id="thumbs"><li><button type="button" data-i="0" aria-label="Vídeo 1: Confraternização em salão" aria-current="true"><img src="../midia/poster-trio2.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="1" aria-label="Vídeo 2: Confraternização empresarial" aria-current="false"><img src="../midia/poster-trio.jpg" alt="" loading="lazy"></button></li><li><button type="button" data-i="2" aria-label="Vídeo 3: Festa ao ar livre" aria-current="false"><img src="../midia/poster9.jpg" alt="" loading="lazy"></button></li></ul>
-      <p class="legenda" id="leg">Confraternização em salão</p>
+      <p class="legenda">Toque no vídeo para assistir com som. Arraste para o lado para ver os outros.</p>
     </div>
     <div class="info">
       <p class="pra"><strong>Ideal para:</strong> confraternizações de empresa, festas privadas, aniversários e eventos em bares, restaurantes e condomínios.</p>
@@ -122,19 +129,5 @@ footer p{margin:.3rem 0}
 </main>
 <footer><div class="wrap"><p><strong>Luah Produção</strong></p><p>WhatsApp <a href="https://wa.me/5571994035546">(71) 99403-5546</a> · <a href="mailto:luahproducao@gmail.com">luahproducao@gmail.com</a></p></div></footer>
 <div class="barra"><a class="btn solid" href="https://wa.me/5571994035546?text=Ol%C3%A1%21%20Vi%20o%20Power%20Trio%20do%20Bruno%20Luah%20no%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20evento." target="_blank" rel="noopener">Pedir orçamento do Power Trio</a></div>
-<script>
-(function(){
-  var C=[{"u": "../midia/trio-empresarial.mp4", "p": "../midia/poster-trio2.jpg", "d": "Confraternização em salão"}, {"u": "../midia/trio-confraternizacao.mp4", "p": "../midia/poster-trio.jpg", "d": "Confraternização empresarial"}, {"u": "../video9.mp4", "p": "../midia/poster9.jpg", "d": "Festa ao ar livre"}];
-  var v=document.getElementById("vid"),pb=document.getElementById("play"),som=document.getElementById("som"),leg=document.getElementById("leg"),i=0;
-  function marca(){[].forEach.call(document.querySelectorAll("#thumbs button"),function(b){b.setAttribute("aria-current",+b.dataset.i===i?"true":"false")});leg.textContent=C[i].d}
-  function toca(){if(!v.getAttribute("src"))v.src=C[i].u;v.muted=false;var p=v.play();pb.hidden=true;som.hidden=true;if(p&&p.catch)p.catch(function(){pb.hidden=false})}
-  pb.addEventListener("click",toca);
-  v.addEventListener("click",function(){if(v.paused)toca();else v.pause()});
-  v.addEventListener("pause",function(){pb.hidden=false});
-  v.addEventListener("play",function(){pb.hidden=true;som.hidden=true});
-  v.addEventListener("ended",function(){if(i<C.length-1){i++;v.poster=C[i].p;v.src=C[i].u;marca();toca()}});
-  [].forEach.call(document.querySelectorAll("#thumbs button"),function(b){b.addEventListener("click",function(){i=+b.dataset.i;v.poster=C[i].p;v.src=C[i].u;marca();toca()})});
-})();
-</script>
 </body>
 </html>
