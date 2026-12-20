@@ -76,7 +76,7 @@ footer p{margin:.3rem 0}
 .vids{display:grid;grid-auto-flow:column;grid-auto-columns:min(100%,calc(62svh*9/16));gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:.6rem}
 .dv{margin:0;scroll-snap-align:center}
 .dv .fr{position:relative;aspect-ratio:9/16;background:#000;border:1px solid var(--line)}
-.dv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dv iframe,.dv video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
 .dv figcaption{color:var(--muted);font-size:.88rem;margin-top:.4rem;text-align:center}
 @media(min-width:800px){.vids{grid-auto-columns:100%}}
 @media(min-width:800px){
@@ -105,6 +105,9 @@ footer p{margin:.3rem 0}
         <figure class="dv"><div class="fr"><iframe src="https://drive.google.com/file/d/1Pwe4HuyXlS8apLcnOuIfpenfEcF-k7N6/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Power Trio: Bruno de perto, cantando"></iframe></div><figcaption>Bruno de perto, cantando</figcaption></figure>
         <figure class="dv"><div class="fr"><iframe src="https://drive.google.com/file/d/1xUIToOO1uxIHzXKucUFI77zdC_KkD1m2/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Power Trio: O trio tocando para os convidados"></iframe></div><figcaption>O trio tocando para os convidados</figcaption></figure>
         <figure class="dv"><div class="fr"><iframe src="https://drive.google.com/file/d/1CaASnlAU428GPZRXfwuE8g_RxpyRUnsT/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Power Trio: O clima da festa, com o trio ao fundo"></iframe></div><figcaption>O clima da festa, com o trio ao fundo</figcaption></figure>
+        <figure class="dv"><div class="fr"><video controls playsinline preload="none" poster="../midia/poster-trio2.jpg" src="../midia/trio-empresarial.mp4" aria-label="Power Trio: Confraternização em salão"></video></div><figcaption>Confraternização em salão</figcaption></figure>
+        <figure class="dv"><div class="fr"><video controls playsinline preload="none" poster="../midia/poster-trio.jpg" src="../midia/trio-confraternizacao.mp4" aria-label="Power Trio: Confraternização empresarial"></video></div><figcaption>Confraternização empresarial</figcaption></figure>
+        <figure class="dv"><div class="fr"><video controls playsinline preload="none" poster="../midia/poster9.jpg" src="../video9.mp4" aria-label="Power Trio: Festa ao ar livre"></video></div><figcaption>Festa ao ar livre</figcaption></figure>
       </div>
       <p class="legenda">Toque no vídeo para assistir com som. Arraste para o lado para ver os outros.</p>
     </div>
